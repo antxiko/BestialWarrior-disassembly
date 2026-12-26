@@ -1,0 +1,121 @@
+{
+ "version": [
+  1,
+  21
+ ],
+ "blocks": [
+  {
+   "id": 53,
+   "head": "5453582e5249505045522020202020200f0000006d616b655453582076302e382e3462",
+   "info": "META TSX.RIPPER = makeTSX v0.8.4b"
+  },
+  {
+   "id": 53,
+   "head": "5453582e4c4f414420202020202020200900000052554e224341533a22",
+   "info": "META TSX.LOAD = RUN\"CAS:\""
+  },
+  {
+   "id": 53,
+   "head": "544f5345432e4e414d452020202020204d0000004265737469616c2057617272696f7220283139383929285a65757320536f6674202d2044696e616d696329284553295b21206275676765645d5b52554e274341532d275d5b76302e382e34625d",
+   "info": "META TOSEC.NAME = Bestial Warrior (1989)(Zeus Soft - Dinamic)(ES)[! bugged][RUN'CAS-'][v0.8.4b]"
+  },
+  {
+   "id": 50,
+   "head": "84000a000f4265737469616c2057617272696f72010744696e616d696302095a65757320536f667403043139383904026573050467616d6506012d07012d08094d5358383930303334ff3b4255473a20746f6f20666173742061636365737320746f205652414d206f6e204d5358312e2047726170686963616c20636f7272757074696f6e2e",
+   "info": "ARCHIVE 0x00=Bestial Warrior | 0x01=Dinamic | 0x02=Zeus Soft | 0x03=1989 | 0x04=es | 0x05=game | 0x06=- | 0x07=- | 0x08=MSX890034 | 0xff=BUG: too fast access to VRAM on MSX1. Graphical corruption."
+  },
+  {
+   "id": 19,
+   "head": "ff0f08b803c0076903c007b80370070704c007b80321070704820607043306a604e305f504e3054505e3059405e30545053306450533064505330645058206f504820645053306e3053306e305e3053306e305330633063306e305330633063306330633063306e305330633063306e305e3053306e3053306330633063306d2063306d2063306d2068206d20682068206820682068206820633068206330682063306d206e305d206330682063306d206e305d206e305820633068206e305d206e30533063306330633063306e305d206e3058206e305d206e305d2069405d206e3053306e305820633068206e305820694058206e3058206e305d206e305d2069405d206e305d2069405d206e305d206e3058206e305820633068206e305d206e305820633068206e305d206e305d206e305820633068206e305d206e305820633068206e3058206e305d206e30582063306d206e305d206330682063306d206e305d2063306d206e305820633068206330682063306820633068206330682063306820633068206330682063306820633068206e305820633068206330682063306820633068206330682063306d2063306820633068206330682063306d2063306820633068206330682063306d206330682063306d2063306820633068206330682063306820682063306820682063306820633068206330682063306",
+   "info": "PULSESEQ 255 pulsos"
+  },
+  {
+   "id": 18,
+   "head": "8306a301",
+   "info": "PURETONE 419 pulsos x 1667T"
+  },
+  {
+   "id": 32,
+   "head": "0600",
+   "info": "PAUSE 6ms"
+  },
+  {
+   "id": 75,
+   "head": "e304e202b079c405e2022454",
+   "info": "KCS  pause=1251ms pilot=31152x738T bit0=1476T bit1=738T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "si"
+  },
+  {
+   "id": 75,
+   "head": "4d04d302ff1da605d3022454",
+   "info": "KCS  pause=1101ms pilot=7679x723T bit0=1446T bit1=723T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "si"
+  },
+  {
+   "id": 75,
+   "head": "0303d302ff1da605d3022454",
+   "info": "KCS  pause=771ms pilot=7679x723T bit0=1446T bit1=723T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "si"
+  },
+  {
+   "id": 75,
+   "head": "7f04f602637cec05f6022454",
+   "info": "KCS  pause=1151ms pilot=31843x758T bit0=1516T bit1=758T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "si"
+  },
+  {
+   "id": 75,
+   "head": "2205d602ff1dac05d6022454",
+   "info": "KCS  pause=1314ms pilot=7679x726T bit0=1452T bit1=726T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "si"
+  },
+  {
+   "id": 75,
+   "head": "7c04d402ff77a805d4022454",
+   "info": "KCS  pause=1148ms pilot=30719x724T bit0=1448T bit1=724T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "si"
+  },
+  {
+   "id": 75,
+   "head": "2505d402ff1da805d4022454",
+   "info": "KCS  pause=1317ms pilot=7679x724T bit0=1448T bit1=724T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "si"
+  },
+  {
+   "id": 75,
+   "head": "7d04d3020078a605d3022454",
+   "info": "KCS  pause=1149ms pilot=30720x723T bit0=1446T bit1=723T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "si"
+  },
+  {
+   "id": 75,
+   "head": "2305d402ff1da805d4022454",
+   "info": "KCS  pause=1315ms pilot=7679x724T bit0=1448T bit1=724T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "si"
+  },
+  {
+   "id": 75,
+   "head": "7e04d302ff77a605d3022454",
+   "info": "KCS  pause=1150ms pilot=30719x723T bit0=1446T bit1=723T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "si"
+  },
+  {
+   "id": 75,
+   "head": "0903d102ff1da205d1022454",
+   "info": "KCS  pause=777ms pilot=7679x721T bit0=1442T bit1=721T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "si"
+  },
+  {
+   "id": 75,
+   "head": "7f04f502667cea05f5022454",
+   "info": "KCS  pause=1151ms pilot=31846x757T bit0=1514T bit1=757T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "si"
+  },
+  {
+   "id": 75,
+   "head": "0000d402ff1da805d4022454",
+   "info": "KCS  pause=0ms pilot=7679x724T bit0=1448T bit1=724T zpulses=2 opulses=4 lead=1b/0 trail=2b/1 LSb",
+   "data": "si"
+  }
+ ]
+}

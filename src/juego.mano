@@ -1,0 +1,2343 @@
+B 0x84d0 ===== BESTIAL WARRIOR =====
+B 0x84d0 El programa entero va aqui (0x84D0-0xCB51); las salas, las piezas y los sonidos estan en src/mapas.asm (0x4000-0x7FFF) y los dibujos de los
+B 0x84d0 enemigos en src/enemigos.asm (0x1800-0x3FFF). La pagina 0 es RAM con una copia de la BIOS delante. La partida se arma en tres bufers de 32
+B 0x84d0 casillas de ancho: el dibujo (0xDE00), los colores (0x6C80) y el tipo de cada casilla (0x6E40), que es con lo que se choca.
+L 0x84d0 vram_casilla De casilla a direccion de la VRAM: B la fila, C la columna. PANDIR, en la fuente de los autores
+84d2 de casillas a puntos
+84dc pasa a puntos
+84de sigue abajo
+L 0x84e1 vram_punto De puntos a VRAM: B la Y, C la X
+84e3 la tabla de dibujos
+84e7 entre ocho
+84ed la fila, al byte alto
+84f3 la columna, por ocho
+84f8 la linea dentro de la casilla
+B 0x84fe ===== LOS BUFERS =====
+L 0x84fe rellena_colores Los colores del cuadro (28x14 casillas) con el valor A
+84fe fila 0, columna 2
+8501 se salta las cuatro de fuera
+8504 catorce filas
+8506 catorce bytes
+8509 y otros catorce
+L 0x8510 rellena_tipos Los tipos de casilla del cuadro con el valor A
+8510 fila 0 del cuadro, columna 2
+L 0x8522 rellena_dibujo Las 112 lineas del cuadro con el valor A
+8522 linea 16, columna 2
+8528 112 lineas
+L 0x8534 catorce_bytes
+L 0x8551 color_de_punto Direccion del color que le toca al punto B (Y), C (X), sin contar la fila de arriba. Solo lo usan las estrellas
+L 0x8561 color_de_casilla Direccion en el bufer de colores de la fila B y la columna C
+8562 el bufer de colores
+8566 la fila por 32
+856f si se pasa de 256
+8574 los dos bits altos
+L 0x857a tipo_de_punto Direccion en el bufer de tipos de lo que hay en el punto B (Y), C (X)
+857b de puntos a casillas
+8581 y la fila
+L 0x858a tipo_de_casilla Lo mismo con casillas. Nadie entra por aqui: el jp de 0x8587 se la salta
+858b el bufer de tipos: dos filas antes que lo que se ve
+858f la fila por 32
+L 0x85a3 azar A = un numero al azar. La cuenta va sobre su propia semilla, no sobre el registro R
+85a6 la semilla
+85ae por 3
+85b0 BC, tres veces la semilla
+85c0 por cinco
+85c7 y se lo resta
+85c9 la nueva
+85cc mezcla sus dos bytes
+D 0x85d2 0x85d4 semilla La semilla del azar. Empieza en 0 y la pisa 0x9AFE con la de cada sala que tiene estrellas
+L 0x85d4 baja_una_linea HL, a la linea de debajo en la VRAM. No la llama nadie
+85d5 la linea de la casilla
+85d7 la ultima?
+85dd vuelve a la primera
+85e0 de la fila de casillas siguiente
+L 0x85e4 bufer_casilla De casilla a direccion del bufer de dibujo: B la fila, C la columna
+L 0x85f5 bufer_punto De puntos a direccion del bufer de dibujo: B la Y, C la X
+85f7 treinta y dos bytes por linea
+85ff la columna
+8601 0 a 31
+8605 la Y por 32
+L 0x8616 toca_en_columna Junta con OR los tipos de una columna de casillas, desde HL y tan alta como lo que se mueve
+861c el alto, en casillas
+8629 si esta a caballo de dos, una mas
+862c la fila siguiente
+862d el tipo de la primera
+8633 junta el de la siguiente
+L 0x8639 toca_en_fila Junta con OR los tipos de una fila de casillas, desde HL y tan ancha como lo que se mueve
+8647 si esta a caballo de dos, una mas
+8648 el de la primera
+864e y los demas
+B 0x8654 El choque se mira con las X y las Y de los dos dibujos y sus tamanos, sin mirar los puntos: dos rectangulos.
+L 0x8654 se_tocan Lo que se mueve (0x717D) contra 0x741D: A = 1 si se tapan
+865a los puntos de ancho del otro
+8666 los suyos
+866b hasta donde puede llegar
+8676 los dos altos
+868a la distancia en X
+868d esta a la izquierda
+8691 o demasiado a la derecha
+86a1 la distancia en Y
+86a2 esta por encima
+86a6 o demasiado por debajo
+86a9 se tapan
+86ac no se tapan
+D 0x86ae 0x88b8 vacio_86ae Ceros
+B 0x88b8 ===== EL ARRANQUE =====
+L 0x88b8 arranca DEFUSR1=35000 en la linea 130 del cargador
+88ba la pagina 0
+88bd busca donde hay RAM y la deja puesta
+88c3 para nada: 0xF932 no la lee nadie despues
+88c8 la pagina 1
+88cb la misma busqueda: el BASIC deja de verse
+L 0x88d1 busca_ram RAM en la pagina de 0x894A. Es la misma rutina que la de la pantalla de carga (0xD76A), pero sin volver a poner lo de antes
+88d1 empieza por la ranura 3
+88d9 EXPTBL
+88dd ampliada?
+88e8 la ranura que se prueba
+88ee la pone
+88f1 es RAM?
+L 0x88f5 busca_ram_otra
+88f5 la siguiente
+L 0x8901 busca_ram_ampliada
+8901 la secundaria 0
+8909 bit 7: ranura ampliada
+L 0x892e es_ram Z si lo que se escribe ahi se queda. No repone lo que habia: en 0x4000 pisa las letras 32 y 33 (el espacio y la !)
+8934 copia 16 bytes del programa
+8942 los compara
+D 0x894a 0x894b pagina_buscada El byte alto de la pagina donde se busca RAM
+D 0x894b 0x894c primaria La ranura primaria que se prueba
+D 0x894c 0x894d secundaria La secundaria
+L 0x894d pon_ranura A, la ranura; HL, la pagina. La pone con codigo propio, sin la BIOS
+894d separa la ranura en mascaras
+8950 es ampliada
+8953 los selectores de ahora
+8955 los de las otras paginas
+8957 pone la ranura
+L 0x895a pon_ampliada
+895b pone la secundaria
+8964 SLTTBL
+896b luego, la primaria
+L 0x896e mascaras De la pagina y la ranura: E, los bits de la pagina; C, los demas; B, la primaria repetida
+8970 la pagina, 0 a 3
+8983 la primaria
+8989 0x55 por ranura: repetida en las cuatro paginas
+8992 M si es ampliada
+L 0x8993 pon_secundaria
+89a1 esa ranura en la pagina 3
+89a3 la secundaria
+89b6 el selector se lee al reves
+89bd escribe el nuevo
+89c0 deja la pagina 3 como estaba
+L 0x89c7 prepara
+89c7 el espacio de las letras
+89ca sus ocho bytes
+89d3 el contador de interrupciones
+89d6 la segunda mitad del bufer de colores y los tipos
+89d9 608 bytes: ahi venia la fuente de los autores
+89e5 la interrupcion
+89e8 en el jp de 0x0038
+89ee las teclas de salida
+89f1 los creditos
+B 0x89f4 ===== EL MENU =====
+L 0x89f4 menu
+89f4 borra la pantalla
+89f7 un sonido en el canal A
+89fa 1 KEYBOARD
+8a00 2 JOYSTICK
+8a06 el rotulo
+8a09 lo pinta
+8a0c el copyright
+8a12 3 REDEFINE
+8a18 0 JUGAR
+L 0x8a1e mira_menu Las opciones estan en las cifras: la fila 0 del teclado
+8a1e una tecla: C la fila, B sus bits
+8a26 solo la fila 0
+8a2a el 0
+8a2c juega
+8a32 el 3
+L 0x8a38 mira_menu_1
+8a39 el 1
+8a3e con el teclado
+L 0x8a44 mira_menu_2
+8a44 el 2
+8a49 con la palanca
+L 0x8a52 teclas_de_salida DERECHA y las demas: C, la fila mas 0x40; B, su bit
+8a52 fila 4, bit 5
+8a54 la P
+8a5a fila 4, bit 4
+8a5c la O
+8a62 fila 4, bit 6
+8a64 la Q
+8a6a fila 8, bit 0
+8a6c el espacio
+8a72 fila 0, bit 0
+8a74 el 0
+8a7a fila 1, bit 1
+8a7c el 9
+8a82 fila 2, bit 6
+8a84 la A
+8a8a donde empieza la partida
+8a90 con el teclado
+L 0x8a96 elige_teclado
+8a96 suena
+8a9e ya estaba
+8aa1 las que habia guardadas
+8aa7 siete teclas
+L 0x8ab2 elige_palanca
+8ab2 suena
+8aba ya estaba
+8abd guarda las teclas
+8aca con la palanca, PAUSA es el 0
+8ad0 y ABORTAR el 9
+B 0x8adc ===== REDEFINIR =====
+L 0x8adc redefine
+8adc suena
+8adf los sprites
+8aea una Y de 0xD0: ninguno
+8aee borra la pantalla
+8af1 DERECHA
+8af7 IZQUIERDA
+8afd ARRIBA
+8b03 ABAJO
+8b09 DISPARO
+8b0f PAUSA
+8b15 ABORTAR
+8b1b y a pedirlas
+D 0x8b1e 0x8b2d txt_derecha Columna, fila, color y texto: DERECHA....
+F 0x8b1e 3,16
+D 0x8b2d 0x8b3c txt_izquierda IZQUIERDA..
+F 0x8b2d 3,16
+D 0x8b3c 0x8b4b txt_arriba ARRIBA.....
+F 0x8b3c 3,16
+D 0x8b4b 0x8b5a txt_abajo ABAJO......
+F 0x8b4b 3,16
+D 0x8b5a 0x8b69 txt_disparo DISPARO....
+F 0x8b5a 3,16
+D 0x8b69 0x8b78 txt_pausa PAUSA......
+F 0x8b69 3,16
+D 0x8b78 0x8b87 txt_abortar ABORTAR....
+F 0x8b78 3,16
+L 0x8b87 espera_tecla Hasta que haya una apretada: C, la fila mas 0x40; B, sus bits
+8b8b SNSMAT
+8b8f un 1 por tecla apretada
+8b97 diez filas
+L 0x8b9f espera_tecla_ya
+8ba0 como las guarda la tabla de teclas
+L 0x8ba6 mira_tecla Una sola pasada: si no hay ninguna, B vale 0
+8baa SNSMAT
+L 0x8bc2 juega
+8bc2 vale siempre 0x8EE8
+8bc5 la partida
+L 0x8bc6 pide_derecha
+8bc9 una sola tecla?
+8bcc 1: mas de una
+8bcd pide otra
+8bd4 su nombre
+8bd7 su nombre, dos letras
+8bda donde se compone el letrero
+8bde con los primeros colores
+8be1 fila 5, columna 21
+8be4 lo escribe
+8be7 suena
+L 0x8bea pide_izquierda
+8bed distinta de las de antes y una sola
+8bf1 repetida: pide otra
+8bfb su nombre, dos letras
+8bfe donde se compone el letrero
+8c02 fila 6
+8c08 lo escribe
+8c0b suena
+L 0x8c0e pide_arriba
+8c11 distinta de las de antes y una sola
+8c15 repetida: pide otra
+8c1f su nombre, dos letras
+8c22 donde se compone el letrero
+8c26 fila 7
+8c2c lo escribe
+8c2f suena
+L 0x8c32 pide_abajo
+8c35 distinta de las de antes y una sola
+8c39 repetida: pide otra
+8c43 su nombre, dos letras
+8c46 donde se compone el letrero
+8c4a fila 8
+8c50 lo escribe
+8c53 suena
+L 0x8c56 pide_disparo
+8c59 distinta de las de antes y una sola
+8c5d repetida: pide otra
+8c67 su nombre, dos letras
+8c6a donde se compone el letrero
+8c6e fila 9
+8c74 lo escribe
+8c77 suena
+L 0x8c7a pide_pausa
+8c7d distinta de las de antes y una sola
+8c81 repetida: pide otra
+8c8b su nombre, dos letras
+8c8e donde se compone el letrero
+8c92 fila 10
+8c95 con los terceros colores
+8c98 lo escribe
+8c9b suena
+L 0x8c9e pide_abortar
+8ca1 distinta de las de antes y una sola
+8ca5 repetida: pide otra
+8caf su nombre, dos letras
+8cb2 donde se compone el letrero
+8cb6 fila 11
+8cbc lo escribe
+8cbf suena
+8cc2 donde empieza la partida
+8cc8 espera medio segundo
+8ccb y otro
+8cce al menu
+L 0x8cd1 repetida_pausa Mira si la tecla C, B es la de PAUSA y sigue con las demas. A = 1: esta repetida
+8cd5 otra: la siguiente
+8cdf la misma tecla
+L 0x8ce2 repetida_disparo Desde la de DISPARO
+8ce6 otra: la siguiente
+8cf0 la misma tecla
+L 0x8cf3 repetida_abajo Desde la de ABAJO
+8cf7 otra: la siguiente
+8d01 la misma tecla
+L 0x8d04 repetida_arriba Desde la de ARRIBA
+8d08 otra: la siguiente
+8d12 la misma tecla
+L 0x8d15 repetida_izquierda Desde la de IZQUIERDA
+8d19 otra: la siguiente
+8d23 la misma tecla
+L 0x8d26 repetida_derecha Desde la de DERECHA
+8d2a otra: la siguiente
+8d34 la misma tecla
+L 0x8d37 una_sola A = 0 si B tiene un solo bit: una tecla y no dos a la vez
+8d38 bit 0
+8d3d solo ese
+8d40 bit 1
+8d45 solo ese
+8d48 bit 2
+8d4d solo ese
+8d50 bit 3
+8d55 solo ese
+8d58 bit 4
+8d5d solo ese
+8d60 bit 5
+8d65 solo ese
+8d68 bit 6
+8d6d solo ese
+8d70 bit 7
+L 0x8d75 vale ME0, en la fuente de los autores
+L 0x8d77 no_vale MET1, en la fuente de los autores
+L 0x8d7a nombre_de_tecla De fila y bit a las dos letras de su nombre, en C y B. CTEC0, en la fuente de los autores
+8d7a los nombres
+8d81 dieciseis bytes por fila
+8d8f cual es su bit
+8d92 busca el unico bit apagado
+8d98 dos letras por tecla
+8d9f la primera letra
+8da1 y la segunda
+D 0x8da3 0x8da6 letrero_tecla Las dos letras de la tecla recien elegida y el 13 del final. ESPRUT, en la fuente de los autores
+D 0x8da6 0x8e36 nombres_de_teclas Los nombres, dos letras por tecla y ocho por fila, del bit 7 al 0. FILA1 a FILA9, en la fuente de los autores. Falta la fila 9 del teclado, el numerico: sus nombres se leen de los letreros de detras
+F 0x8da6 16
+D 0x8e36 0x8e44 txt_teclado 1 KEYBOARD
+F 0x8e36 3,16
+D 0x8e44 0x8e52 txt_palanca 2 JOYSTICK
+F 0x8e44 3,16
+D 0x8e52 0x8e60 txt_redefine 3 REDEFINE
+F 0x8e52 3,16
+D 0x8e60 0x8e6b txt_jugar 0 JUGAR
+F 0x8e60 3,16
+D 0x8e6b 0x8e81 txt_copyright <C> 1989 ZEUS SOFT
+F 0x8e6b 3,32
+B 0x8e81 ===== LOS LETREROS =====
+L 0x8e81 letrero HL: columna, fila, color (1 a 3) y texto hasta un 13. METER, en la fuente de los autores
+8e81 la columna
+8e83 la fila
+8e85 los colores
+8e86 de 1 a 3 a 0 a 2
+8e87 ocho bytes por juego
+L 0x8e90 letrero_en Con la fila en B, la columna en C y los colores en DE
+8e91 los tres juegos de colores: uno por linea de letra
+8e96 a la VRAM
+8e99 el texto
+L 0x8e9a letrero_letra IMP12, en la fuente de los autores
+8e9e donde esta su dibujo
+8ea1 lo pinta
+8ea4 la tabla de colores
+8ea9 y sus ocho colores
+8eb0 la casilla siguiente
+8eb6 un 13: se acabo
+L 0x8eba ocho_bytes De DE a la VRAM en HL. IMPRI, en la fuente de los autores
+8ebc ocho lineas
+8ebe la direccion, para escribir
+8ec6 un byte cada 43 ciclos
+L 0x8ed1 dibujo_de_letra DE = el dibujo de la letra A. DIRCAR, en la fuente de los autores
+8ed3 la primera es el espacio
+8ed5 las letras
+8edf la busca sumando de ocho en ocho
+B 0x8ee8 ===== LA PARTIDA =====
+B 0x8ee8 Cada vuelta espera a la tercera interrupcion desde la anterior: 16,7 vueltas por segundo a 50 Hz. A 60 Hz no le da tiempo y espera a la
+B 0x8ee8 cuarta: 15 (medido, tools/secretos.py).
+L 0x8ee8 partida TECLE1, en la fuente de los autores
+8ee8 las variables, el marco y la primera sala
+8eeb espera una interrupcion
+L 0x8ef4 bucle_teclado TECL1, en la fuente de los autores
+8ef8 espera a que lleguen tres
+8f07 DERECHA
+8f0a apretada?
+8f0e no
+8f10 a la derecha
+8f15 cualquier tecla quita la pausa
+8f19 IZQUIERDA
+8f1f no
+8f23 a la izquierda
+8f2c ARRIBA
+8f32 no
+8f35 arriba
+8f3b quita la pausa
+8f3e ABAJO
+8f44 no
+8f48 abajo
+8f51 DISPARO
+8f57 no
+8f5b el disparo
+8f64 PAUSA y ABORTAR
+8f6e en pausa, solo se leen las teclas
+8f78 abortar: al menu
+D 0x8f7b 0x8f7c byte_8f7b Un byte suelto a cero
+L 0x8f7c ret_suelto Detras de un jp: no llega nadie
+L 0x8f7d mueve_teclado
+8f7d enemigos, disparos, el guerrero y pintarlo todo
+8f80 lo que le pasa
+8f83 ha salido del ultimo sector?
+8f87 al final
+8f8d sin vidas?
+8f8e al letrero de la mision fracasada
+8f91 la vuelta siguiente
+L 0x8f94 bucle_palanca Lo mismo, pero con lo que diga la palanca del puerto 1
+8f98 espera a que lleguen tres
+8fa7 la palanca del puerto 1
+8fad derecha
+8faf no
+8fb8 izquierda
+8fbd no
+8fc2 quita la pausa
+8fc6 arriba
+8fcb no
+8fd5 abajo
+8fda no
+8fe6 el boton
+8feb no
+8ff5 PAUSA y ABORTAR siguen en el teclado
+9009 abortar: al menu
+L 0x900c ret_suelto_2 Detras de un jp: no llega nadie
+L 0x900d mueve_palanca
+900d enemigos, disparos, el guerrero y pintarlo todo
+9010 lo que le pasa
+9013 ha salido del ultimo sector?
+9017 al final
+901d sin vidas?
+901e al letrero de la mision fracasada
+9021 la vuelta siguiente
+L 0x9024 lee_palanca Las ocho direcciones de la BIOS, a un bit por direccion: 1 derecha, 2 izquierda, 4 arriba, 8 abajo
+9024 la palanca 1
+9026 GTSTCK
+902a quieta
+902d las diagonales son pares
+9032 derecha
+903c izquierda
+9046 arriba
+9050 abajo
+9055 arriba y derecha
+905f arriba e izquierda
+9069 abajo e izquierda
+9073 abajo y derecha
+9079 el boton 1
+907c GTTRIG
+9084 el boton: 0x10
+9086 el bit del disparo
+D 0x908b 0x908c palanca Lo que dice la palanca
+L 0x908c pausa_y_abortar CONTEC, en la fuente de los autores
+908c PAUSA
+9096 1: en pausa
+90a1 en pausa ABORTAR no se mira
+90a9 1: abortar
+L 0x90af esta_apretada HL, una tecla de la tabla: A = 1 si lo esta. LETECL, en la fuente de los autores
+90b0 la fila
+90b2 SNSMAT
+90b7 su bit
+90bb apretada
+90be suelta
+L 0x90c0 devuelve_un_1 Detras de un ret: no llega nadie
+L 0x90c3 empieza_partida Todas las variables a cero y las que no empiezan en cero. INICIA, en la fuente de los autores
+90c3 desde 0x717D
+90c9 801 bytes: tambien los records, que se pierden en cada partida
+90ce a cero
+90d0 la caida: DATCAE, en la fuente de los autores
+90d6 un 0 que nadie lee
+90db X 96
+90e0 Y 48
+90e5 dos columnas
+90ea 24 lineas
+90ef estado 5
+90f4 parado, a la derecha
+9100 la primera pose de ir a la izquierda
+9106 la ultima de ir a la derecha
+910c la ultima de ir a la izquierda
+9119 tres vidas
+911e 0x7F de energia; 0x92C1 la vuelve a contar de 0 a 88
+9123 mira a la izquierda
+9132 un disparo a la vez
+913a el dibujo del primer disparo: la letra )
+9140 dos columnas
+9145 ocho lineas
+914a la sala 0x24
+9150 el arma 1
+9155 donde se guarda lo que tapa cada uno
+9197 los sprites del VDP
+91a2 una Y de 0xD0: ninguno
+91a6 pinta las vidas
+91a9 los adornos del arma
+91ac llena la barra
+91af la primera sala
+91b2 el rotulo: SECTOR 1
+91b5 y la sala otra vez
+B 0x91b9 ===== CERRAR LA PANTALLA =====
+L 0x91b9 cierra_cuadro Borra el cuadro de fuera adentro, con una linea de cada color por paso
+91bb 0x9244 y 0x9245 solo las escribe
+91c3 la X
+91c5 la Y
+91c8 una fila y una columna
+91ce ocho puntos a la derecha
+91d2 cuatro lineas mas abajo
+91d6 catorce pasos
+91d9 cuadro cerrado
+L 0x91da cierra_paso
+91da dos interrupciones por paso
+L 0x91e0 cierra_lineas Una fila y una columna, enteras
+91e1 desde el borde izquierdo
+91e3 la fila
+91e6 sin dibujo
+91eb la tabla de colores
+91ef en negro
+91f5 desde arriba
+91f7 la columna
+91fa sin dibujo
+91ff la tabla de colores
+9203 en negro
+L 0x9209 borra_fila Cuatro lineas de 28 casillas con el valor E
+920a 28 casillas
+9213 el byte alto de la direccion
+9216 media casilla
+921e la casilla siguiente
+L 0x9227 borra_columna Catorce casillas hacia abajo con el valor E
+9228 14 casillas
+923a una fila de casillas mas abajo: 256 bytes
+D 0x9242 0x924f sobras_9242 0x9244 y 0x9245 los escribe 0x91B9 y no los lee nadie; los demas, ni eso
+L 0x924f espera_medio 65.535 vueltas de 28 ciclos: 0,51 segundos
+9252 0xFFFF vueltas
+B 0x9259 ===== LAS ARMAS, LA BARRA Y LAS VIDAS EN EL MARCO =====
+L 0x9259 apaga_armas Borra los colores de los adornos del arma y enciende la primera. POAT, en la fuente de los autores: DIR DE ATRIBUTOS, 13056 = 0x3300
+9259 fila 18, columna 9
+925c 16 casillas
+9266 negro
+926b fila 19
+9278 negro
+927d tres casillas en amarillos y verde
+9282 la primera, amarilla
+9288 la segunda
+9290 la tercera
+9295 y otras tres debajo
+929a la primera de abajo
+92a2 la segunda
+92aa la tercera
+L 0x92ae casilla_de_color Ocho lineas del color A
+92ae el color, a salvo
+L 0x92c1 llena_barra La barra de energia, de 0 a 88, un punto por interrupcion
+92c1 desde cero
+92c6 suena
+92c9 una interrupcion por punto
+92d0 87?
+92d2 llena
+L 0x92e2 barra_mas Enciende un punto de la barra, cuatro lineas de alto
+92e2 fila 21, columna 11
+92ea la casilla
+92f1 el punto dentro de ella
+92fb repite el bit de arriba hacia la derecha
+9300 la tercera linea de la casilla
+9302 cuatro lineas
+B 0x9312 ===== EL SONIDO =====
+B 0x9312 Tres canales, cada uno con su lista (src/mapas.asm, 0x7530): un paso cada tres interrupciones, 16,7 por segundo a 50 Hz. Primer byte: los cuatro
+B 0x9312 bits de arriba, el volumen; el bit 2, con ruido; los bits 0 y 1, lo alto del periodo. Segundo: lo bajo. Un 0xFF, el final. No hay musica.
+L 0x9312 suena
+9312 los registros del chip, en memoria
+9316 el mezclador: todo cerrado
+9318 el canal A
+931b lee un paso
+931e su volumen
+9321 Z: el primer byte era solo ruido o nada
+9324 abre el tono de A
+9329 abre el ruido de A
+932e los registros 2 y 3
+9332 el canal B
+9338 el registro 9
+933b AL REVES que en los otros dos: con volumen, el tono de B se queda cerrado
+933e solo se abre en silencio
+9343 abre el ruido de B
+9348 los registros 4 y 5
+934c el canal C
+9352 el registro 10
+9358 abre el tono de C
+935d abre el ruido de C
+9362 el registro 7, el mezclador
+L 0x9368 lee_paso Dos bytes de la lista: E, el volumen; el periodo, a los registros; acarreo, con ruido; Z, si no hay volumen
+936b el final?
+9378 el volumen
+937d los dos bits altos del periodo
+9382 los ocho bajos
+9388 los tres bits de abajo salen por el acarreo
+938e el bit 2: ruido
+L 0x938f paso_vacio La lista se ha acabado: no avanza. La espera iguala lo que tarda
+9391 y nada mas: gasta el tiempo
+L 0x9396 al_chip Los catorce registros, del 13 al 0
+939c WRTPSG
+L 0x93a6 al_chip_del_cpc C, el registro; A, el valor. Los puertos 0xF4 y 0xF6 son los del Amstrad CPC. Nadie la llama
+93a7 el puerto de control, para escribir
+93af el dato que va al chip
+93b7 elige el registro
+93c6 lo escribe
+B 0x93cb ===== LA INTERRUPCION =====
+L 0x93cb interrupcion En 0x0038, en vez de la de la BIOS
+93d4 la apaga y mira de quien es
+93d7 no es del VDP
+93e0 una de cada tres
+93e8 la segunda de cada tres
+93ea en la segunda, el sonido
+93ed de aqui a 0x9401, 21 nop: el sitio de otra llamada, quitada
+L 0x940c rotulo_sector_1
+940c SECTOR 1
+9412 y un segundo
+D 0x9416 0x9422 txt_sector_1 SECTOR 1
+F 0x9416 3,16
+L 0x9422 espera_uno Dos veces 0,51 segundos
+D 0x9429 0x9437 registros_del_chip Lo que va a los registros 0 a 13 del chip de sonido. El 6, el periodo del ruido, vale siempre 0x10
+D 0x9437 0x9439 lista_a Por donde va el canal A
+F 0x9437 w1
+D 0x9439 0x943b lista_b Por donde va el canal B
+F 0x9439 w1
+D 0x943b 0x943d lista_c Por donde va el canal C
+F 0x943b w1
+D 0x943d 0x9440 lista_vacia Una lista que ya se ha acabado: el 0xFF
+L 0x9440 suena_barra
+9440 el del primer disparo, en el canal A
+L 0x9447 suena_opcion Solo si el canal A ha terminado
+944c 0xFF: callado
+L 0x9456 suena_tecla
+L 0x945d suena_menu
+D 0x9464 0x947c colores_letras Tres juegos de ocho colores, uno por linea de la letra
+F 0x9464 8
+D 0x947c 0x9664 vacio_947c Ceros
+B 0x9664 ===== MONTAR UNA SALA =====
+B 0x9664 Hay 250 salas en un mapa de 25 de ancho: a la derecha se suma 1 y hacia abajo 25. Cada sala es una lista de piezas de tres bytes:
+B 0x9664   byte 1, bits 0-4 la columna y 5-7 el color nuevo; byte 2, bits 0-3 la fila y 4-7 las repeticiones; byte 3, bits 0-5 la pieza,
+B 0x9664   bit 6 en columna si se repite, o del reves si no, y bit 7 con el color nuevo. 0xFF, el final; detras, tres bytes de por donde sale lo que sale.
+L 0x9664 monta_sala
+9668 nadie lee estos once
+966c los once de seguido
+968a fuera los cuatro enemigos
+9696 los cuatro disparos
+96a2 y las dos balas
+96ab dos bytes por sala
+96ad las direcciones
+96b4 0x8050 de mas: la direccion que tenian donde se hizo el juego
+96b9 quita lo que sobra
+96bd borra los tres bufers
+96c1 0xFF: la sala no existe
+L 0x96c7 monta_piezas
+96c8 una pieza
+96cc tres bytes
+96d2 hasta el 0xFF
+96d6 los tres bytes de despues
+L 0x96d9 monta_pieza
+96da la columna
+96df los tres bits altos: el color nuevo
+96e3 los colores 8 a 15
+96ed la fila
+96f5 las repeticiones
+96fc donde van sus colores
+96ff el bufer de dibujo empieza dos filas antes
+9700 su sitio en el bufer de colores
+9701 y su dibujo
+9706 el numero de la pieza
+9708 donde esta
+970b el primer byte de la pieza
+970c el ancho
+971a el alto
+971e que clase de casilla es
+9728 las repeticiones, en E
+9729 las repeticiones
+972a 0: una sola
+9732 bit 6: repetida en columna
+L 0x9738 una_pieza
+973b bit 6: del reves
+L 0x9748 pieza_en_fila Repetida hacia la derecha
+974e la pinta
+9753 avanza su ancho
+9755 en los dos bufers
+L 0x9763 pieza_en_columna Repetida hacia abajo
+9764 el alto
+9768 la pinta: vuelve con HL en la misma columna, y 0x97AF la baja
+976e HL, una fila de casillas mas abajo
+9778 y el de colores, 32
+L 0x978a color_nuevo A = el color de la tabla de debajo, en los bits altos
+D 0x979f 0x97af colores_del_cpc Dieciseis colores; aqui solo se usan los ocho ultimos: 0, 5, 8, 9, 3, 7, 11 y 15
+L 0x97af baja_casilla Ocho lineas: 256 bytes
+97af HL, 256 mas alla: una fila de casillas
+B 0x97b1 Detras de las piezas, tres bytes: 1, bits 0-3 la Y de la puerta derecha y 4-7 la de la izquierda; 2 y 3, los dos huecos por los que entran los
+B 0x97b1 voladores (bits 3-6 la X y 0-2 la Y) y en el bit 7, si los andantes saltan y si disparan.
+L 0x97b1 lee_salidas
+97b4 por 8: la Y de la puerta derecha
+97ba el borde derecho
+97c0 los cuatro bits altos
+97c2 por ocho: la mitad
+97c7 el borde izquierdo
+97ce los tres bits de abajo
+97d0 por 16
+97d9 los cuatro de en medio
+97db por 2: de 16 en 16
+97e2 los tres bits de abajo
+97ed los cuatro de en medio
+97f6 bit 7: los que andan, saltan
+97fe los que disparan
+9804 las dos fichas de la sala
+9808 dos bytes por sala
+9812 los tres bits de abajo
+9814 como se portan
+9818 el enemigo 1
+9829 el enemigo 2
+983a el enemigo 3
+984b el enemigo 4
+985b la segunda ficha
+985d que volador
+9863 que andante
+986f las estrellas
+9871 las pinta
+9874 el objeto, si no esta cogido
+9877 el cartel de la salida
+987c manda el dibujo a la pantalla
+987f y los colores
+L 0x9882 fin_de_sala
+L 0x9887 por_ocho
+B 0x988e ===== LOS OBJETOS =====
+L 0x988e pon_objeto Si hay uno en esta sala y no se ha cogido, lo pone
+988e sala, columna, fila, tipo y dibujo
+989b 0xFF: no hay mas
+98a0 es de esta sala
+98a4 cuenta los objetos
+98a5 cinco bytes por objeto
+98b2 ya cogido?
+98b4 si: no se pone
+L 0x98b5 pinta_objeto HL, su linea de la tabla
+98b5 de 2x2 casillas
+98be la columna
+98c0 la fila
+98c2 el tipo, por el que se sabe que se ha cogido
+98c7 el dibujo
+98cb donde van sus colores
+98d3 y su dibujo
+98d8 el dibujo, en BC
+98dd con sus colores
+98e0 lo pinta en los dos bufers
+L 0x98e4 dibujo_de_objeto BC = el dibujo A, de 1 a 11
+98eb el primero
+98ee dos bytes por dibujo
+B 0x98f7 ===== PINTAR UNA PIEZA =====
+L 0x98f7 pinta_pieza BC, el dibujo; HL, el bufer: el dibujo por lineas, los colores y los tipos
+9905 ocho lineas por casilla
+990c las lineas, seguidas en la cinta y separadas en el bufer
+9915 la linea de debajo
+9924 bit 7: con otro color
+L 0x992a pinta_colores El bit 0 del color dice si la casilla tiene tipo
+992d el bit 0 no es del color
+9931 con el bit 0, la casilla no estorba
+9938 0x200 mas alla estan los tipos
+994f la fila de debajo del bufer de colores
+9953 la fila de casillas de debajo
+L 0x9957 pinta_con_otro_color
+995c la tinta, la nueva
+9964 el fondo, el suyo
+996a con el bit 0, la casilla no estorba
+9971 0x200 mas alla estan los tipos
+L 0x9990 pinta_pieza_ya
+L 0x9994 pinta_al_reves La misma pieza vista en un espejo: de atras adelante y cada byte con los bits dados la vuelta
+99a2 la ultima linea
+99ab la ultima columna
+99bc la pieza por lineas, hasta su final
+99cf ocho lineas por casilla
+99d6 un byte del dibujo
+99d9 los bits, de derecha a izquierda
+99db los bits salen por abajo y entran por arriba
+9a02 la linea de encima
+9a0f bit 7: con otro color
+9a14 los colores, de atras adelante
+9a1a un color
+9a26 los tipos
+9a42 con otro color
+9a48 la tinta, la nueva
+9a50 el fondo, el suyo
+B 0x9a79 ===== EL FONDO Y LAS ESTRELLAS =====
+L 0x9a79 borra_bufers Escoge un color al azar segun la sala, pero los cuatro caminos acaban en 0xF1: blanco sobre negro
+9a7c desde la sala 0x2E
+9a81 desde la 0x24
+9a86 desde la 0x21
+9a8b desde la 0x19
+9a90 desde la 0x15
+9a95 desde la 0x0B
+9a9a desde la 0x08
+9aa2 el registro R
+9aae los cuatro casos llevan el mismo color
+9ab8 blanco sobre negro
+9abd blanco sobre negro
+9ac2 blanco sobre negro
+9ac4 los colores
+9ac8 los tipos
+9acc y el dibujo
+L 0x9ad0 dibujo_de_pieza BC = donde esta la pieza A
+9ad3 las direcciones de las piezas
+9add dos bytes por pieza
+9ae4 0x0F08 de mas, por lo mismo que 0x96B4
+L 0x9aef estrellas Cada sala con cielo lleva dos bytes: cuantas y la semilla. Con la misma semilla salen siempre en el mismo sitio
+9afb cuantas
+9afe el byte alto de la semilla
+9b02 y el bajo, a cero
+9b05 tres intentos para la X
+9b0c menor de 224
+9b13 no ha salido: esta se pierde
+9b16 la X, desde el borde del cuadro
+9b19 diez intentos para la Y
+9b20 menor de 96
+9b22 menor de 96
+9b2c la Y
+9b34 el color de esa casilla
+9b38 lo que hay ahi
+9b39 blanco sobre negro: el cielo
+9b3b hay algo delante: esta no se pinta
+9b41 que clase de estrella
+9b43 200 o mas: doble o en cruz
+9b46 su byte del dibujo
+9b49 un punto
+9b51 el punto dentro del byte
+9b58 la siguiente
+L 0x9b5d estrella_doble
+9b5f mas de 244, una cruz
+9b65 cuanto correrlos
+9b6c la cuenta que acaba de sacar se pierde: aqui A vale siempre 0xC0
+9b70 192 giros: se queda como estaba, dos puntos pegados a la izquierda
+L 0x9b78 estrella_cruz
+9b7b la linea de arriba
+9b82 tres puntos
+9b86 y la de abajo
+B 0x9b8c ===== EL BUFER A LA PANTALLA =====
+L 0x9b8c vuelca_dibujo El cuadro, casilla a casilla: ocho outi separados por add hl,de. Un byte cada 30 ciclos: le da tiempo al VDP
+9b91 la fila 2, columna 2
+9b94 su sitio en el bufer
+9b97 las de las otras trece filas, con pop: la tabla empieza en 0x70A0
+9b9c la direccion de la VRAM, el byte bajo
+9b9e bit 6: para escribir
+9ba0 el byte alto
+9ba3 31 mas el que suma outi: la linea siguiente
+9ba8 28 casillas por ocho
+9baa vuelve arriba
+9bab a la columna de al lado
+9bac un byte a la VRAM
+9baf la linea siguiente
+9bc4 224 bytes por fila de casillas
+9bc9 una fila menos
+9bcd la pila, a su sitio
+B 0x9bd3 Los colores solo se mandan al entrar en una sala: el mismo byte ocho veces, uno cada 20 ciclos. Con la pantalla encendida, el VDP de un
+B 0x9bd3 MSX1 necesita unos 29 entre byte y byte: pierde algunos, y los colores quedan corridos hasta la sala siguiente. Es el fallo del que avisa la TSX.
+L 0x9bd3 vuelca_colores
+9bd8 los colores de la fila 2
+9bde 14 filas
+9be0 las otras trece: la tabla empieza en 0x70D8
+9bee ocho lineas: ld a,(hl) y out, 20 ciclos por byte
+9c07 la casilla siguiente
+9c0c 14 filas
+D 0x9c15 0x9c95 piezas_direcciones Donde esta cada una de las 64 piezas, mas 0x0F08. Hay huecos a cero
+F 0x9c15 w8
+D 0x9c95 0x9e89 salas_direcciones Donde estan las piezas de cada una de las 250 salas, mas 0x8050: 10 filas de 25. Las que valen 0xC371 no existen; la 5 es la del final y esta en 0xA1B3
+F 0x9c95 w25
+D 0x9e89 0xa07d fichas_de_sala Dos bytes por sala. 1: bits 0-2 que sale, 3-6 que enemigos de los cuatro. 2: bits 0-2 que volador, 3-6 que andante, 7 con estrellas
+F 0x9e89 50
+D 0xa07d 0xa0d9 cielos Dos bytes por sala, las 46 primeras: cuantas estrellas y la semilla
+F 0xa07d 2
+D 0xa0d9 0xa19d objetos Cinco bytes cada uno: sala, columna, fila, tipo y dibujo. Los cinco de la sala 0xFE se quedaron fuera. 0xFF, el final
+F 0xa0d9 5
+D 0xa19d 0xa1b3 dibujos_de_objetos Donde esta cada dibujo de objeto; el que hace once es el esqueleto del guerrero
+F 0xa19d w1
+D 0xa1b3 0xa1ba sala_del_final La sala 5: una pieza de 0x0, el final y tres bytes a cero. Encima van los letreros del final
+D 0xa1ba 0xa1bb pieza_ancho El ancho de la pieza
+D 0xa1bb 0xa1bc pieza_color El color nuevo
+D 0xa1bc 0xa1bd pieza_alto El alto
+D 0xa1bd 0xa1be pieza_banderas Las banderas
+D 0xa1be 0xa1bf pieza_tipo El tipo
+D 0xa1bf 0xa1c1 sin_usar_a1bf Dos bytes que nadie lee
+D 0xa1c1 0xa1c3 pila_guardada La pila mientras se vuelca el cuadro
+D 0xa1c3 0xa1c5 sitio_en_colores El sitio en el bufer de colores
+D 0xa1c5 0xa21c vacio_a1c5 Ceros
+B 0xa21c ===== LO QUE SALE =====
+L 0xa21c vuelta Todo lo que se mueve en una vuelta
+a220 despues de morir, 30 vueltas sin que salga nadie
+L 0xa22a vuelta_salen
+a22a los que tengan que salir
+L 0xa22d vuelta_mueve
+a22d mueve y pinta
+a230 los puntos
+L 0xa234 salen_enemigos El primer sitio libre de los que usa la sala; como mucho uno por vuelta
+a238 la sala no lo usa
+a23f ya hay uno
+a242 su ficha
+a249 uno por vuelta
+a250 la sala no lo usa
+a257 ya hay uno
+a25a su ficha
+a261 uno por vuelta
+a268 la sala no lo usa
+a26f ya hay uno
+a272 su ficha
+a279 uno por vuelta
+a280 la sala no lo usa
+a287 ya hay uno
+a28a su ficha
+a291 uno por vuelta
+L 0xa295 sale_enemigo IX, su ficha
+a299 voladores
+a29e andantes
+a2a3 de los dos
+a2a8 el jefe
+a2ab 0xFF: ninguno
+L 0xa2ac sale_volador
+a2af por uno de los dos huecos, al azar
+a2b4 el primer hueco
+a2c3 el segundo hueco
+a2cf estado 4: persigue
+a2d7 que volador
+a2db nueve bytes por linea de la tabla
+a2e0 el primero
+a2e6 lo demas, de su tabla
+L 0xa2ea sale_andante
+a2ed por una de las dos puertas, al azar
+a2f6 esa puerta no existe
+a2fb no esta
+a301 que no haya otro en la misma puerta
+a308 no esta
+a30e otro en la misma puerta
+a315 no esta
+a31b otro en la misma puerta
+a322 no esta
+a328 otro en la misma puerta
+a330 ni el guerrero cerca
+a33d estado 2: a la derecha
+L 0xa345 sale_por_la_derecha
+a349 no hay puerta
+a34e no esta
+a354 otro en la misma puerta
+a35b no esta
+a361 otro en la misma puerta
+a368 no esta
+a36e otro en la misma puerta
+a375 no esta
+a37b otro en la misma puerta
+a383 ni el guerrero cerca
+a390 estado 3: a la izquierda
+L 0xa395 lee_andante
+a39c nueve bytes por linea
+a3a1 el primero
+a3a7 lo demas, de su tabla
+a3aa a que altura dispara
+a3ab apunta a que altura dispara
+a3af 0: salta; 1: no
+L 0xa3b7 sale_de_los_dos
+a3ba de 200 a 255, volador: 56 de cada 256
+a3bf si no, andante
+L 0xa3c2 sale_jefe
+a3ca ya ha caido
+a3d1 40 golpes
+a3d4 la Y
+a3e2 ya ha caido
+a3e5 70 golpes
+a3e8 la Y
+a3f6 ya ha caido
+a3f9 100 golpes
+a3fc la Y
+a401 solo si el guerrero esta en la mitad izquierda
+a404 la X 160
+a409 su Y
+a40c estado 11
+a411 dispara siempre
+a41a copia su linea
+B 0xa426 ===== LAS TABLAS DE ENEMIGOS =====
+B 0xa426 Nueve bytes: columnas, lineas, dibujo mas 0x7CF8, golpes que aguanta, a que altura sale su bala, el dibujo de la bala y si no salta.
+B 0xa426 El dibujo de la bala no lleva suma: 0xA506, 0xA50E y 0xA516 son suyos; 0xFD99, 0xFFE6, 0xBEA8 y 0xFD79, de otra memoria. Da igual: en
+B 0xa426 las salas de esos enemigos nadie dispara.
+D 0xa426 0xa42f jefe_sector_2 40 golpes. Sala 0xB2
+F 0xa426 9
+D 0xa42f 0xa438 jefe_sector_3 70 golpes. Sala 0x8F
+F 0xa42f 9
+D 0xa438 0xa441 jefe_sector_4 100 golpes. Sala 0xC2
+F 0xa438 9
+D 0xa441 0xa45c voladores Los tres voladores; el tercero no sale en ninguna sala
+F 0xa441 9
+D 0xa45c 0xa4d1 andantes Los trece andantes; el cuarto (4) no sale en ninguna sala
+F 0xa45c 9
+L 0xa4d1 lee_enemigo Una linea de esas tablas a la ficha IX; devuelve en C la altura de la bala, en DE su dibujo y en B si no salta
+a4e0 0x7CF8 de mas, por lo mismo que 0x96B4
+a4e4 su sitio de verdad
+a4fb la altura de la bala
+a4fd el dibujo de la bala
+a4ff su dibujo
+a501 si no salta
+D 0xa503 0xa506 sin_usar_a503 Ceros
+D 0xa506 0xa50e bala_a La bala del andante 6
+F 0xa506 1
+D 0xa50e 0xa516 bala_b La de los andantes 7 y 8
+F 0xa50e 1
+D 0xa516 0xa51e bala_c La del jefe
+F 0xa516 1
+D 0xa51e 0xa604 vacio_a51e Ceros
+B 0xa604 ===== MOVER Y PINTAR =====
+B 0xa604 Primero se mueven todos (y cada uno guarda lo que tapa y se pinta en el bufer), se manda el cuadro a la pantalla y despues se repone lo tapado,
+B 0xa604 en el orden contrario. Los dibujos se suman con OR, sin mascara; solo el guerrero la lleva.
+L 0xa604 mueve_todo
+a604 el guerrero, el primero
+a607 el enemigo 1
+a60e el 2
+a615 el 3
+a61c el 4
+a623 las balas
+a634 espera a la primera interrupcion de la vuelta
+a638 los disparos
+a645 si no hay disparo, una espera parecida a lo que tarda uno
+a655 espera lo mismo
+a665 espera lo mismo
+a675 espera lo mismo
+a678 el cuadro, a la pantalla
+a67d y se repone lo de debajo, al reves
+a684 el disparo 3
+a68b el disparo 2
+a692 el disparo 1
+a699 la bala 2
+a6a0 la bala 1
+a6a7 el enemigo 4
+a6ae el 3
+a6b5 el 2
+a6bc el 1
+a6c3 el guerrero, el ultimo
+L 0xa6c7 mueve_enemigo_1
+L 0xa6cf mueve_enemigo_2
+L 0xa6d7 mueve_enemigo_3
+L 0xa6df mueve_enemigo_4
+L 0xa6e7 mueve_guerrero
+a6ee el, con su mascara
+L 0xa6f2 mueve_disparo_1
+L 0xa6fa mueve_disparo_2
+L 0xa702 mueve_disparo_3
+L 0xa70a mueve_disparo_4
+L 0xa712 mueve_bala_1
+L 0xa71a mueve_bala_2
+L 0xa722 quita_enemigo_1
+L 0xa72a quita_enemigo_2
+L 0xa732 quita_enemigo_3
+L 0xa73a quita_enemigo_4
+L 0xa742 quita_guerrero
+L 0xa746 quita_disparo_1
+L 0xa74e quita_disparo_2
+L 0xa756 quita_disparo_3
+L 0xa75e quita_disparo_4
+L 0xa766 quita_bala_1
+L 0xa76e quita_bala_2
+L 0xa776 mueve IX, una ficha: la copia a las variables, la mueve segun su estado, la guarda y la pinta
+a7ac segun su estado
+a7af su X nueva
+a7b2 su Y nueva
+a7e0 ha salido de la pantalla o ha caido
+a7e1 lo pinta
+L 0xa7e5 segun_estado HL, la X y la Y; BC, el tamano; DE, el dibujo
+a7ea el jefe
+a7ef andante a la derecha
+a7f4 andante a la izquierda
+a7f9 volador
+a7fe el guerrero
+a803 disparo a la derecha
+a808 disparo a la izquierda
+a80d estallando
+a812 bala a la derecha
+a817 bala a la izquierda
+a81c bala del jefe
+a821 bala: ningun camino pone 0x13
+L 0xa825 quita IX, una ficha: repone lo que tapaba
+a82f donde se pinto
+a832 al reves: ahora el bufer es el destino
+L 0xa843 repone Tantas columnas como se pintaron: una menos si la X cae justa
+a846 de 2 columnas
+a84b de 3
+a850 de 4
+a855 de 5
+L 0xa859 espera_disparo 250 vueltas
+L 0xa863 repone_2
+a866 los bits bajos de la X
+a868 0 o 1: justa
+a86a justa: una columna menos
+L 0xa872 repone_3
+a875 los bits bajos de la X
+a879 justa: una columna menos
+L 0xa881 repone_4
+a884 los bits bajos de la X
+a888 justa: una columna menos
+L 0xa890 repone_5
+a893 los bits bajos de la X
+a897 justa: una columna menos
+L 0xa89f copia_1 Una columna, B lineas
+a8a3 la linea siguiente del bufer
+a8a9 todas las lineas
+L 0xa8ad copia_2
+a8b2 la linea siguiente
+L 0xa8bd copia_3
+a8c4 la linea siguiente
+L 0xa8cf copia_4
+a8d8 la linea siguiente
+L 0xa8e3 copia_5
+a8ee la linea siguiente
+L 0xa8f9 pinta Suma el dibujo al bufer, despues de guardar lo que tapa
+a8fb ancho por alto: lo que ocupa cada una de las cuatro copias
+a8fd su ancho por su alto
+a905 los bits bajos de la X: cual de las cuatro
+a90e suma una copia por cada dos puntos
+a91d de 2 columnas
+a922 de 3
+a927 de 4
+a92c de 5
+L 0xa930 pinta_2
+a937 justa: una columna menos
+L 0xa93d pinta_3
+a942 justa: una columna menos
+L 0xa94a pinta_4
+a94f justa: una columna menos
+L 0xa957 pinta_5
+a95c justa: una columna menos
+L 0xa964 suma_1 Guarda una columna del bufer y le suma el dibujo
+a970 donde guarda
+a975 la linea siguiente
+a984 suma con lo que habia
+L 0xa98e suma_2
+a99a donde guarda
+a9a1 la linea siguiente
+a9b0 suma
+L 0xa9bf suma_3
+a9cb donde guarda
+a9d4 la linea siguiente
+a9e3 suma
+L 0xa9f7 suma_4
+aa03 donde guarda
+aa0e la linea siguiente
+aa1d suma
+L 0xaa36 suma_5
+aa42 donde guarda
+aa4f la linea siguiente
+aa5e suma
+L 0xaa7c pinta_guerrero Con mascara. Su X va de 4 en 4: justa o corrida media casilla, y entonces gira cada byte sobre la marcha
+aa84 su sitio en el bufer
+aa8f los bits bajos de la X
+aa91 justa?
+L 0xaa97 pinta_guerrero_corrido
+aa98 24 lineas
+aa9b tres columnas
+aaa9 el dibujo
+aab0 el dibujo
+aab7 la mascara
+aabd deja media casilla del fondo
+aac3 media casilla del dibujo
+aac8 la otra media, en la columna de al lado
+aad6 la otra mitad del dibujo
+aae5 deja media casilla del fondo
+aaf2 y la mitad que toca de la otra
+aaff la linea siguiente
+ab02 las 24 lineas
+L 0xab06 pinta_guerrero_justo
+ab07 24 lineas
+ab0a dos columnas
+ab13 dos columnas; la tercera no hace falta
+ab1d el dibujo
+ab21 la mascara
+ab23 lo que deja del fondo
+ab24 y el dibujo
+ab28 la segunda columna: el dibujo
+ab2c la mascara
+ab2e lo que deja del fondo
+ab2f y el dibujo
+ab35 la linea siguiente
+ab38 las 24 lineas
+L 0xab3c quita_guerrero_ya Repone las 24 lineas que tapaba
+ab4d justa: dos columnas
+ab4f repone tres columnas
+ab60 repone dos columnas
+D 0xab6d 0xabe0 vacio_ab6d Ceros
+B 0xabe0 ===== EL GUERRERO =====
+L 0xabe0 guerrero Estado 5
+abee ha tocado algo mortal?
+abf2 el esqueleto
+abfb y no se mueve
+L 0xac04 guerrero_anda
+ac0b en la escala, solo sube y baja
+ac14 en el aire por un salto, no cae
+ac15 la caida
+ac1b cayendo no se salta
+ac23 arriba?
+ac25 salta o se agarra a la escala
+L 0xac28 guerrero_lados
+ac2f 1: a la derecha
+ac31 a la derecha
+ac34 a la izquierda
+ac37 2: a la izquierda
+ac3c hacia donde mira ahora
+ac49 en medio de una casilla no puede haber escala
+ac51 cuatro puntos a la derecha
+ac5b lo que tiene delante de los pies a la cabeza
+ac60 1: una escala
+ac65 1: una escala
+ac6d no hay escala: la suelta
+L 0xac77 guerrero_quieto
+ac81 cayendo no cambia de dibujo
+ac8b delante de la escala se queda como esta
+ac8e el primer paso
+ac98 a la derecha
+ac9b parado, a la derecha
+aca5 parado, a la izquierda
+L 0xacac guerrero_dispara
+acb0 en la escala no se dispara
+acb6 0x10: el boton
+acbe a la izquierda
+acc3 estado 6: a la derecha
+acc8 estado 7: a la izquierda
+acca hacia donde: estado 6 o 7
+acce por encima de la linea 3 no se dispara
+acd0 pegado al techo no se dispara
+acd6 las salas de la ultima fila tienen agua: ahi el limite es menor
+acde linea 88
+ace9 linea 121
+acef suelta el disparo
+acf2 lo que hay que pintar: la X y la Y
+L 0xacfe dispara A, 6 a la derecha o 7 a la izquierda. El primer sitio libre de los que deja el arma
+ad03 ya hay uno
+ad0a a la derecha
+ad0c a la izquierda
+ad12 sale por delante
+ad14 sale una casilla mas alla
+ad1f media casilla
+ad21 cuadrada con las casillas
+ad29 nueve lineas por debajo de la cabeza
+ad3c su primer paso
+ad42 suena
+ad49 con un solo disparo a la vez, no hay mas
+ad4b con la primera arma, uno a la vez
+ad4f tres pasos por lo menos
+ad56 tambien ocupado
+ad5d a la derecha
+ad5f a la izquierda
+ad65 sale por delante
+ad67 sale una casilla mas alla
+ad72 media casilla
+ad74 cuadrada con las casillas
+ad7c nueve lineas por debajo de la cabeza
+ad8d su primer paso
+ad95 suena
+ad9e con la segunda, dos
+ada2 tres pasos
+ada9 tambien ocupado
+adb0 a la derecha
+adb2 a la izquierda
+adb8 sale por delante
+adba sale una casilla mas alla
+adc5 media casilla
+adc7 cuadrada con las casillas
+adcf nueve lineas por debajo de la cabeza
+ade0 su primer paso
+ade8 suena
+adf1 con la tercera, tres
+adf5 tres pasos
+adfc los cuatro ocupados
+ae01 a la derecha
+ae03 a la izquierda
+ae09 sale por delante
+ae0b sale una casilla mas alla
+ae16 media casilla
+ae18 cuadrada con las casillas
+ae20 nueve lineas por debajo de la cabeza
+ae31 su primer paso
+ae39 suena
+L 0xae3d salta_o_escala
+ae40 delante de una escala?
+L 0xae49 salta_ya
+L 0xae4d se_agarra
+ae4d en la escala
+ae52 suelta todo lo demas
+ae5f en la escala, una mano
+ae66 cuadra la Y con las casillas
+ae69 cuadra la Y con las casillas
+L 0xae6f anda_izquierda
+ae72 menos de 9
+ae74 en el borde, a la sala de la izquierda
+ae77 cuatro puntos
+ae84 lo que hay ahi
+ae8e 3 o mas: una pared
+ae91 apunta el ultimo sitio seguro
+ae9e saltando no mueve las piernas
+aea6 cayendo, tampoco
+aeae se ha dado la vuelta
+aeba el paso siguiente: 96 bytes mas alla
+aebd el paso siguiente
+aecc a la izquierda, primer paso
+L 0xaed8 anda_derecha
+aedb 232 o mas
+aedd en el borde, a la sala de la derecha
+aee0 cuatro puntos
+aee5 el borde derecho del guerrero
+aeef lo que hay ahi
+aef9 3 o mas: una pared
+aefc apunta el ultimo sitio seguro
+af09 saltando no mueve las piernas
+af11 cayendo, tampoco
+af19 se ha dado la vuelta
+af23 cuatro pasos y vuelta a empezar
+af37 a la derecha, primer paso
+L 0xaf43 apunta_sitio Solo con los pies en el suelo: ahi volvera si muere
+af47 en pleno salto
+af4e en una escala
+af55 cayendo
+af64 en el aire no se apunta
+B 0xaf65 El salto y la caida van por tablas de avances por vuelta: 0xB6EA para subir y 0xB6FE para caer. Lo que frena es el tipo de casilla: 2, el suelo de
+B 0xaf65 arriba de las escalas, que se puede subir por debajo; 3 o mas, solido.
+L 0xaf65 cae
+af6d ya va a la mayor velocidad
+af79 al fondo de la pantalla, a la sala de abajo
+af7b a la sala de abajo
+af7e suma lo que toca
+af82 fuera del cuadro
+af84 mas abajo del cuadro no se mira
+af87 los pies
+af8d a medias: sigue
+af8f solo se mira justo en la casilla
+af92 los pies
+af95 los tipos de debajo
+af9f 2 o mas: hay suelo
+L 0xafa2 cae_mas
+afa8 1: esta cayendo
+L 0xafb7 aterriza
+afb7 la caida, desde el principio
+L 0xafc2 pose_cayendo
+afca a la derecha
+afd2 a la izquierda
+L 0xafda salta
+afda los avances del salto
+afe1 un paso mas
+afe7 lo que sube en este paso
+afea 0: ha llegado a lo alto del salto
+aff2 el signo
+aff4 los negativos suben
+affa en el borde de arriba
+affb arriba del todo, a la sala de arriba
+b005 fuera del cuadro no se mira
+b00b solo se mira cuando la Y cae justa
+b013 los tipos de encima
+b01d 3 o mas: se da con el techo
+b026 a poner el dibujo
+L 0xb029 salta_bajando La segunda mitad de la tabla ya baja
+b02c en el borde de abajo
+b02e a la sala de abajo
+b037 fuera del cuadro no se mira
+b03a los pies
+b03d solo se mira cuando la Y cae justa
+b040 solo se mira cuando la Y cae justa
+b042 a medias: sigue
+b04e sin los cuatro bits de lo que se coge
+b052 hay suelo: se acabo el salto
+L 0xb05e pose_saltando
+L 0xb076 salto_cortado
+b07d vuelve a tocar suelo con el segundo dibujo de andar
+L 0xb09a salto_acabado Y empieza a caer, ya con velocidad
+b0a1 el segundo dibujo de andar
+b0a6 la tabla de la caida, por la mitad
+L 0xb0c8 en_la_escala
+b0cb abajo?
+b0db en el borde de abajo
+b0dd a la sala de abajo
+b0e0 ocho lineas
+b0e5 los pies
+b0eb solo se mira cuando la Y cae justa
+b0f3 lo que hay bajo los pies
+b0fd 3 o mas: hasta aqui
+L 0xb103 cambia_de_mano
+b110 una mano
+b11f la otra
+L 0xb12d sube_escala
+b130 arriba?
+b13e en el borde de arriba
+b140 a la sala de arriba
+b143 ocho lineas
+b14c solo se mira cuando la Y cae justa
+b14e a medias: sube sin mirar
+b15e 3 o mas: hasta aqui
+L 0xb164 mira_columna Junta los tipos de tres casillas hacia abajo; cuatro si la Y no cae justa
+b16d justa: tres casillas
+b170 no: una mas
+L 0xb177 mira_fila Junta los de dos casillas hacia la derecha; tres si la X no cae justa
+b17d justa: dos casillas
+b180 no: una mas
+B 0xb185 ===== CAMBIAR DE SALA =====
+L 0xb185 a_la_derecha
+b188 una mas
+b18c la monta y la pinta
+b18f X 4
+L 0xb195 a_la_izquierda
+b198 una menos
+b19f X 236
+L 0xb1a5 arriba
+b1a8 una fila del mapa: 25
+b1b0 Y 120
+L 0xb1b6 abajo
+b1b9 veinticinco mas
+b1c1 Y 0
+B 0xb1c6 ===== LOS QUE ANDAN =====
+L 0xb1c6 andante Estados 2 y 3
+b1d6 a la derecha, el dibujo es el primero
+b1e2 ancho por alto
+b1e3 por el alto
+b1e8 el dibujo que mira a la derecha
+b1eb su otro dibujo
+b1ec el que mira a la izquierda
+b1f3 saltando no cae
+b1fa este no salta: tampoco cae
+b201 ocho lineas
+b205 sus pies
+b20f los tipos de debajo de los pies
+b215 3 o mas: hay suelo
+b219 baja
+L 0xb21f andante_avanza
+L 0xb22f andante_derecha
+b237 cuatro puntos
+b23b el ancho en puntos
+b24f lo que tiene delante
+b257 3 o mas: se da la vuelta
+b25b avanza
+L 0xb261 andante_izquierda
+b269 cuatro puntos
+b274 lo que tiene delante
+b27c se da la vuelta
+b280 avanza
+L 0xb286 andante_salta
+b28a en esta sala no saltan
+b291 ya esta en el aire
+b297 55 de cada 256 vueltas
+b2a1 empieza el salto
+b2a7 el ultimo paso del salto
+b2ac se acaba
+b2b7 los mismos avances que el salto del guerrero
+b2ca los negativos suben
+b2cc los negativos suben
+b2e1 hay suelo
+b2e5 su Y nueva
+b2f7 techo
+b2fb su Y nueva
+b302 se acabo el salto
+L 0xb308 andante_fuera Se quita al salir por un lado, por arriba o por abajo
+b30b por la izquierda
+b310 se sale por la izquierda
+b317 por la derecha
+b31c por la derecha
+b326 por arriba
+b32b por arriba
+b332 por abajo
+b337 por abajo
+L 0xb33b andante_toca
+b33b choca con el guerrero?
+b343 apunta el golpe
+b34a en esta sala no disparan
+b350 30 de cada 256 vueltas
+b355 2 o 3
+b358 de 2 y 3 a 9 y 10, el estado de su bala
+b35a la suelta
+L 0xb360 suelta_bala A, su estado. Solo puede haber dos a la vez
+b365 la primera esta ocupada
+b36c a la derecha?
+b371 sale por su lado derecho
+b380 cuadrada con las casillas
+b388 a la izquierda, desde su X
+b38b media casilla
+b392 a que altura
+b395 la altura de esa clase
+b39d 16x8
+b3a3 el dibujo que dice la tabla
+b3a9 un golpe la quita
+b3b1 suena
+b3b9 las dos ocupadas
+b3c0 a la izquierda
+b3c3 sale por su lado derecho
+b3d2 cuadrada con las casillas
+b3da a la izquierda, desde su X
+b3dd media casilla
+b3e4 a que altura
+b3e7 la altura de esa clase
+b3ef de 16x8
+b3f5 el dibujo que dice la tabla
+b3fb un golpe la quita
+b403 suena
+L 0xb407 andante_ya
+D 0xb413 0xb423 salto_andante Lo que avanza en cada paso del salto, empezando por el segundo: arriba y abajo
+L 0xb423 toca_guerrero A = 1 si lo que se mueve tapa al guerrero, quitandole cuatro lineas y cuatro puntos
+b426 la X del guerrero
+b436 16 puntos y 4 menos de roce
+b43c la distancia en X
+b441 lejos
+b450 24 menos 4
+b456 la distancia en Y
+b45b lejos
+b45e lo toca
+b461 no lo toca
+B 0xb463 ===== LOS QUE VUELAN =====
+L 0xb463 volador Estado 4. Persigue con inercia: cada vuelta cambia la velocidad en 1 hacia el guerrero, y 11 de cada 256 veces al reves
+b471 a que lado esta
+b475 a la derecha
+b47d a la izquierda, casi siempre
+L 0xb480 volador_izquierda
+b483 va parado
+b489 ya iba a la derecha: frena
+b48f como mucho, siete puntos por vuelta
+b494 un punto mas deprisa hacia la izquierda
+b49c su X nueva
+b4a5 los tipos de delante
+b4ac 3 o mas: no pasa
+b4af avanza
+b4b9 frena
+b4c1 su X nueva
+b4c4 su borde derecho
+b4e1 3 o mas: no pasa
+b4e4 avanza
+L 0xb4eb volador_derecha
+b4f0 a la derecha, casi siempre
+b4f8 iba a la izquierda: frena
+b4fe como mucho, siete
+b503 un punto mas deprisa hacia la derecha
+b50e su X nueva
+b511 su borde derecho
+b52e 3 o mas: no pasa
+b531 avanza
+b53b frena
+b543 su X nueva
+b553 3 o mas: no pasa
+b556 avanza
+L 0xb55a volador_vertical Y lo mismo arriba y abajo
+b560 a que altura esta
+b56c hacia arriba, casi siempre
+b578 frena
+b57e como mucho, siete
+b583 una linea mas deprisa hacia arriba
+b58b su Y nueva
+b59b 3 o mas: no pasa
+b59e sube
+b5a8 frena
+b5b0 su Y nueva
+b5b8 su borde de abajo
+b5c9 3 o mas: no pasa
+b5cc sube o baja
+b5d8 hacia abajo, casi siempre
+b5e0 frena
+b5e6 como mucho, siete
+b5eb una linea mas deprisa hacia abajo
+b5f6 su Y nueva
+b5fe su borde de abajo
+b60f 3 o mas: no pasa
+b612 baja
+b61c frena
+b624 su Y nueva
+b634 3 o mas: no pasa
+b637 baja
+L 0xb63e volador_fuera
+b64f por la derecha
+b661 por arriba
+b675 las salas del agua
+b683 por abajo
+b68d toca al guerrero?
+b695 apunta el roce
+L 0xb6a4 suena_disparo Uno por arma; pegado al borde no suena
+b6a7 a la derecha
+b6af mirando a la derecha
+b6b7 a la izquierda
+b6bf mirando a la izquierda
+b6c4 cuantos a la vez
+b6c8 dos bytes por sonido
+b6cd los cuatro sonidos
+b6d1 su direccion
+b6d4 en el canal A
+D 0xb6d9 0xb6e3 sonidos_de_disparo Los sonidos de los disparos de cada arma; el quinto no se usa
+F 0xb6d9 w1
+L 0xb6e3 suena_bala
+b6e6 en el canal B
+D 0xb6ea 0xb6fe avances_salto El salto: cuarenta lineas arriba en nueve vueltas y otras tantas abajo. 0, el final
+D 0xb6fe 0xb707 avances_caida La caida: 0, 0, 0, 1, 1, 2, 4, 8 y se queda en 8. DATCAE, en la fuente de los autores
+D 0xb707 0xb798 vacio_b707 Ceros
+B 0xb798 ===== LOS DISPAROS =====
+L 0xb798 disparo Estados 6 y 7
+b7a6 a la derecha?
+b7ad ocho puntos
+b7b4 lo que hay delante
+b7bc 3 o mas: estalla
+b7bf avanza
+b7c7 ocho puntos a la izquierda
+b7d7 estalla
+b7da avanza
+b7e3 se sale
+b7e6 por la izquierda
+L 0xb7f2 estalla
+b7f2 estado 8
+b7f7 a dos vueltas del final
+L 0xb7ff disparo_enemigo_1 Uno por uno, contra los cuatro enemigos
+b803 no esta
+b809 estado 8
+b80b ese ya esta estallando
+b81a se tocan?
+b81d si
+b81f no: el siguiente
+b822 el disparo se acaba
+b829 un golpe menos
+b82a le quedan golpes
+b82d si no le quedan
+b830 los puntos
+b833 estado 8
+b835 estalla
+b848 suena el golpe
+L 0xb84b disparo_enemigo_2
+b84f no esta
+b855 estado 8
+b857 ese ya esta estallando
+b866 se tocan?
+b869 si
+b86b no: el siguiente
+b86e el disparo se acaba
+b875 un golpe menos
+b876 le quedan golpes
+b87c los puntos
+b87f estado 8
+b894 suena el golpe
+L 0xb897 disparo_enemigo_3
+b89b no esta
+b8a1 estado 8
+b8a3 ese ya esta estallando
+b8b2 se tocan?
+b8b5 si
+b8b7 no: el siguiente
+b8ba el disparo se acaba
+b8c1 un golpe menos
+b8c2 le quedan golpes
+b8c8 los puntos
+b8cb estado 8
+b8e0 suena el golpe
+L 0xb8e3 disparo_enemigo_4
+b8e7 no esta
+b8ed estado 8
+b8ef ese ya esta estallando
+b8fe se tocan?
+b901 si
+b903 no: las balas
+b906 el disparo se acaba
+b90d un golpe menos
+b90e le quedan golpes
+b914 los puntos
+b917 estado 8
+b92c suena el golpe
+L 0xb92f disparo_bala_1 Un disparo tambien quita una bala
+b933 no esta
+b939 estado 8
+b947 su tamano, con una columna mas
+b94b se tocan?
+b94e si
+b950 no: la otra bala
+b953 el disparo se acaba
+b95b le quedan golpes
+b95e estalla
+b963 a dos vueltas del final
+L 0xb977 disparo_bala_2
+b97b no esta
+b981 estado 8
+b98f su tamano, con una columna mas
+b993 se tocan?
+b996 si
+b99b el disparo se acaba
+b9a6 estado 8
+b9ab a dos vueltas del final
+L 0xb9b3 disparo_bala_2_ya
+L 0xb9bf disparo_alcance
+b9bf el alcance del arma
+b9c6 ha llegado
+b9c7 ya: estalla
+b9ca un paso mas
+L 0xb9ce disparo_ya
+B 0xb9da ===== LOS ESTALLIDOS =====
+L 0xb9da estallido Estado 8: cuatro vueltas y se quita. El dibujo depende del tamano de lo que estalla
+b9e5 el alto, en casillas
+b9ee la cuarta vuelta
+b9f3 una vuelta mas
+b9f8 de 2 columnas
+b9fe 8 lineas
+ba03 la chispa
+ba09 de 3
+ba0f 8 lineas
+ba1a 16 lineas
+ba25 de 4
+ba2b 16 lineas
+ba36 centrado
+ba43 24 lineas
+ba4e de 5
+ba54 24 lineas
+ba5f centrado
+ba6c el jefe, 40 lineas
+ba77 centrado
+ba93 48 lineas: no hay ningun dibujo tan alto
+L 0xbab8 estallido_dibujo Los cuatro dibujos, uno por vuelta
+bac4 dos bytes por dibujo
+bac7 su direccion
+L 0xbad1 estallido_acaba
+bad1 fuera
+D 0xbae1 0xbae9 estallido_24 El BLAM!: 0x1980 y 0x1B00, dos veces
+F 0xbae1 w4
+D 0xbae9 0xbaf1 estallido_16 0x1800 y 0x18C0
+F 0xbae9 w4
+D 0xbaf1 0xbaf9 estallido_8 0x1C80 y 0x1C88. El de un disparo empieza a contar por la tercera vuelta y se lee desde 0xBAED: coge estos dos
+F 0xbaf1 w4
+D 0xbaf9 0xbb01 estallido_16x8 0x1C90 y 0x1CF0
+F 0xbaf9 w4
+B 0xbb01 ===== LAS BALAS =====
+L 0xbb01 bala Estados 9 y 10: recta, ocho puntos por vuelta
+bb14 a la derecha?
+bb1c ocho puntos
+bb2b hay pared
+bb2e avanza
+bb36 a la izquierda
+bb46 hay pared
+bb49 avanza
+bb52 fuera
+bb5d por debajo
+bb5f por debajo
+bb65 estalla
+bb67 estado 8
+bb7e siempre vale
+bb81 el guerrero
+bb90 se tocan?
+bb95 32 de energia, que quita 0xCA1B
+bba2 veinte vueltas como mucho
+L 0xbbc4 jefe Estado 11. Se pasea por la mitad derecha con inercia, salta de vez en cuando y dispara
+bbcf a un lado o al otro, al azar
+bbd4 a la derecha
+bbdd como mucho, cuatro puntos por vuelta
+bbea su X nueva
+bbeb hasta la X 192
+bbed llega al tope: se para
+bc00 como mucho, menos cuatro
+bc0d su X nueva
+bc0e hasta la X 128
+bc10 llega al tope: se para
+L 0xbc20 jefe_salta
+bc24 ya esta en el aire
+bc2c 56 de cada 256 vueltas
+bc32 el ultimo paso
+bc37 se acabo el salto
+bc42 los avances
+bc49 lo que toca en este paso
+bc4e su Y nueva
+bc52 el golpe y el disparo
+D 0xbc55 0xbc67 salto_jefe Los avances del salto del jefe
+L 0xbc67 bala_del_jefe Estado 12: va hacia la izquierda y sube y baja como una onda
+bc78 la primera vuelta
+bc7d empieza la onda por cualquier sitio
+bc86 ocho puntos
+bc94 hay pared
+bc97 avanza
+bca1 la onda
+bca5 lo que sube o baja
+bca9 su Y nueva
+bcb0 por la derecha
+bcb5 por la izquierda
+L 0xbcbd bala_trozo Detras de un jp: no llega nadie
+L 0xbcc5 bala_del_jefe_fuera
+L 0xbccc bala_del_jefe_toca
+bccc siempre vale
+bce8 quita 4 de energia, enseguida
+bcf7 veinte vueltas y estalla
+bcfa un paso mas
+bd01 la onda sigue
+L 0xbd08 bala_trozo_2 El mismo trozo: tampoco llega nadie
+L 0xbd0d bala_del_jefe_ya
+L 0xbd20 jefe_toca
+bd20 choca con el guerrero?
+bd35 56 de cada 256 vueltas no; las demas dispara, si puede
+bd3d la bala sale centrada
+bd45 de 11 a 12, el estado de su bala
+D 0xbd5e 0xbd7e onda Los avances de la bala del jefe
+F 0xbd5e 12
+L 0xbd7e quita_cuatro
+bd81 cuatro de energia
+bd86 no le queda tanta
+bd89 tres puntos menos en la cuenta
+bd8f no le queda tanta
+bd98 como si lo hubiera tocado un enemigo
+L 0xbd9c quita_energia B - 1 puntos, uno a uno en la barra
+bda1 ya esta
+bda7 a salvo la cuenta
+bda8 la barra
+L 0xbdb0 suena_golpe A, el estado de quien lo recibe
+bdb0 andante
+bdba volador
+bdbf el jefe
+bdc4 a una bala no le suena nada
+L 0xbdc5 suena_golpe_andante
+bdc8 en el canal C
+L 0xbdcc suena_golpe_jefe
+bdcf en el canal C
+D 0xbdd3 0xbe3c vacio_bdd3 Ceros
+B 0xbe3c ===== LO QUE LE PASA AL GUERRERO =====
+L 0xbe3c que_le_pasa
+be3c las protecciones, que parpadean
+be3f con esta proteccion no le toca nada
+be4a muerto
+be51 le ha dado una bala: 32 de energia
+be54 32 de energia
+be5b nadie le toca
+be5e un enemigo: 12 de energia
+L 0xbe68 muere
+be68 suena y 30 vueltas de calma
+be6b olvida lo que tocaba
+be6e y lo que estaba haciendo
+be71 a la derecha
+be7a vuelve al ultimo sitio seguro
+be8b la MAGNUM no se pierde
+be96 el arma anterior
+be9d una menos
+bea1 no quedan vidas
+L 0xbea7 muere_sigue
+beaf la MAGNUM no pierde los adornos
+beb2 los adornos del arma
+beb8 cierra el cuadro, una vida menos y la barra llena
+L 0xbebc roza_volador
+bebc protegido de los voladores
+becd un punto por vuelta
+L 0xbedb mira_salidas Al llegar a la salida de cada sector, si tiene la pieza y la llave y ha caido el jefe
+bede la salida del sector 3
+bee0 otra sala
+bee3 la pieza de la MAGNUM
+bee7 falta
+beea la llave
+beee falta
+bef1 el jefe
+bef5 sigue vivo
+befb la X 172
+befd aun no ha llegado
+bf00 la primera sala del sector 4
+bf05 X 120, Y 64
+bf0b con las manos vacias
+bf0e la MAGNUM
+bf11 SECTOR 4
+bf18 la salida del sector 2
+bf1a otra sala
+bf1d la llave
+bf21 falta
+bf24 la pieza de la MAGNUM
+bf28 falta
+bf2b el jefe
+bf2f sigue vivo
+bf35 la X 80
+bf37 aun no ha llegado
+bf3a la primera sala del sector 3
+bf3f X 128, Y 24
+bf45 con las manos vacias
+bf48 los puntos por la energia
+bf4b SECTOR 3
+bf52 la salida del sector 1
+bf54 otra sala
+bf57 la pieza de la MAGNUM
+bf5b falta
+bf5e la llave
+bf62 falta
+bf68 la X 192
+bf6a aun no ha llegado
+bf6d la primera sala del sector 2
+bf72 X 120, Y 64
+bf78 con las manos vacias
+bf7b los puntos por la energia
+bf7e SECTOR 2
+bf85 la salida del sector 4
+bf87 otra sala
+bf8a el jefe
+bf8e sigue vivo
+bf94 la X 200
+bf96 aun no ha llegado
+bf99 se acabo el juego
+L 0xbf9f mira_lo_que_toca
+bfa1 los cuatro que apuntan el salto, la caida y los lados
+bfab el tipo, en los cuatro bits altos
+bfb0 segun lo que sea
+bfb5 0: habia cogido algo
+B 0xbfba Los tipos: 0x10, una vida; 0x20, el arma siguiente; 0x30, proteccion contra los voladores; 0x40, 0x60 y 0x80, las piezas de la MAGNUM; 0x50, 0x70 y 0x90, las llaves (parecido nuestro); 0xA0, proteccion contra
+B 0xbfba todo; 0xB0, mortal.
+L 0xbfba coge
+bfbf apunta que ya no esta
+bfc5 una mas
+bfc9 pinta las vidas
+bfdd el arma 4 es la ultima
+bfdf con la cuarta no hay mas
+bfe4 los adornos
+bfe7 los disparos
+bff5 164 vueltas: 9,8 segundos
+bffd la pieza de la MAGNUM del sector 3
+c006 la llave del sector 3
+c00f la pieza del sector 2
+c018 la llave del sector 2
+c021 la pieza del sector 1
+c02a la llave del sector 1
+c03b 164 vueltas: 9,8 segundos
+c045 algo mortal
+c04d pinta el esqueleto
+c050 y muere
+L 0xc053 no_era_nada
+L 0xc056 barra_menos Quita un punto de la barra, cuatro lineas de alto
+c059 la casilla
+c065 el punto
+c06c los de su izquierda, encendidos
+c071 cuatro lineas
+L 0xc085 pinta_vidas
+c085 fila 18, columna 4
+c08b la cifra
+L 0xc094 apunta_cogido
+c094 la sala
+c09a las salas de los objetos, en su orden
+c09d la que toca
+c0a0 no es de ninguna
+c0a2 esa es
+c0a5 la siguiente
+c0b2 cogido
+D 0xc0b4 0xc0dc salas_de_objetos En que sala esta cada uno de los 39 objetos de 0xA0D9. 0xFF, el final
+F 0xc0b4 16
+L 0xc0dc tras_coger Suena y vuelve a montar la sala, ya sin el objeto
+c0df una vida
+c0e4 suena
+c0ea el arma
+c0f5 proteccion contra los voladores
+c100 una pieza o una llave
+c10b proteccion contra todo
+c113 la sala, ya sin el
+L 0xc116 olvida_lo_que_toca
+L 0xc124 suelta_todo
+c13a a la izquierda
+c13f la caida, desde el principio
+B 0xc146 ===== LOS FINALES =====
+L 0xc146 sin_vidas
+c146 suena
+c149 cierra el cuadro
+c14c pasa los puntos al record
+c14f LA MISION HA FRACASADO
+c155 0,66 segundos
+c158 SE ACABO
+c16a al menu
+D 0xc16d 0xc179 txt_se_acabo SE ACABO
+F 0xc16d 3,16
+D 0xc179 0xc193 txt_fracasado LA MISION HA FRACASADO
+F 0xc179 3,32
+L 0xc193 espera_final El cp de mas la hace un poco mas larga que 0x924F
+L 0xc19f gana Ha salido del cuarto sector
+c1a5 LO CONSEGUISTE
+c1ae pasa los puntos al record
+c1b7 los seis letreros
+c1bd una tecla
+c1c4 suena
+c1ca al menu
+D 0xc1cd 0xc1df txt_conseguiste LO CONSEGUISTE
+F 0xc1cd 3,16
+L 0xc1df letreros_del_final
+c1df 0,66 segundos
+c1e2 la sala vacia de 0xA1B3
+c1ea HAS ACABADO
+c1f0 TU MISION CON EXITO
+c1f6 NO HAY MEDALLAS
+c1fc NI FELICITACIONES
+c202 SIGUES CON VIDA
+c208 ESE ES EL PREMIO
+D 0xc20f 0xc21f txt_final_1 HAS  ACABADO
+F 0xc20f 3,32
+D 0xc21f 0xc237 txt_final_2 TU MISION  CON EXITO
+F 0xc21f 3,32
+D 0xc237 0xc24b txt_final_3 NO HAY  MEDALLAS
+F 0xc237 3,32
+D 0xc24b 0xc261 txt_final_4 NI  FELICITACIONES
+F 0xc24b 3,32
+D 0xc261 0xc275 txt_final_5 SIGUES  CON VIDA
+F 0xc261 3,32
+D 0xc275 0xc289 txt_final_6 ESE ES EL PREMIO
+F 0xc275 3,32
+L 0xc289 calma
+c28c 30 vueltas: 1,8 segundos
+L 0xc292 pierde_vida
+c292 cierra el cuadro
+c295 la energia, una menos: la barra se vuelve a contar entera
+c2a2 la sala
+L 0xc2a3 protecciones Mientras duran, los dos dibujos del marco cambian de color
+c2a7 se ha acabado
+c2ab una vuelta menos
+c2ae 16 colores
+c2b6 el color
+c2b7 el color
+c2bb el dibujo de la izquierda
+L 0xc2c1 dos_casillas Dos filas de dos casillas del color E
+c2cc dos casillas
+c2d2 la fila de debajo
+L 0xc2e5 proteccion_1_apagada
+c2eb azul sobre negro
+c2ed el dibujo de la izquierda
+c2f0 la otra
+c2f7 una vuelta menos
+c303 el color
+c308 el dibujo de la derecha
+L 0xc30c proteccion_2_apagada
+c312 azul sobre negro
+c314 el dibujo de la derecha
+D 0xc318 0xc328 parpadeo Los colores de las protecciones, uno por vuelta
+B 0xc328 ===== ENTRE SECTORES =====
+L 0xc328 fin_de_sector
+c328 suena
+c32e los puntos por la energia que queda
+c334 y la sala nueva
+L 0xc338 rotulo_sector_2
+c33e segundo y medio
+L 0xc345 rotulo_sector_3
+c34b segundo y medio
+L 0xc352 rotulo_sector_4
+c358 segundo y medio
+D 0xc35f 0xc36b txt_sector_2 SECTOR 2
+F 0xc35f 3,16
+D 0xc36b 0xc377 txt_sector_3 SECTOR 3
+F 0xc36b 3,16
+D 0xc377 0xc383 txt_sector_4 SECTOR 4
+F 0xc377 3,16
+L 0xc383 espera_tres Tres veces 0,51 segundos
+L 0xc38d espera_medio_2
+L 0xc397 una_vida_mas
+L 0xc3a2 suena_objeto Las cinco que siguen son iguales: el mismo sonido que el primer disparo
+L 0xc3a9 suena_muerte
+L 0xc3b0 suena_pieza
+L 0xc3b7 suena_final
+L 0xc3be suena_sector
+D 0xc3c5 0xc418 vacio_c3c5 Ceros
+B 0xc418 ===== LAS ARMAS =====
+L 0xc418 pinta_armas Apaga los adornos del arma de antes y enciende los de la de ahora
+c41d de la MAGNUM se vuelve apagandola
+c420 donde estan los suyos
+c423 los apaga
+c431 los enciende
+L 0xc435 pinta_magnum
+c435 fila 18, columna 21
+c438 cuatro casillas verdes
+c44c y cuatro azules debajo
+L 0xc464 casilla_mas Una casilla del color A y pasa a la de al lado
+c471 un byte cada 36 ciclos
+L 0xc47d apaga_magnum
+L 0xc49e adornos_del_arma HL = donde estan en la VRAM los del arma A
+c4a2 dos bytes por arma
+c4a8 su direccion
+L 0xc4ad apaga_adornos
+c4ad negro sobre negro
+c4ba la fila de debajo
+c4bb tres casillas arriba y tres abajo
+L 0xc4c5 enciende_adornos
+c4c5 celeste
+c4d6 la fila de debajo
+c4d7 amarillo
+D 0xc4e7 0xc4ef sitio_de_adornos Los adornos de las cuatro armas, en la tabla de colores: columnas 9, 12, 15 y 18 de la fila 18
+F 0xc4e7 w1
+L 0xc4ef pon_arma Cuantos disparos a la vez, hasta donde llegan y que dibujo llevan
+c4f7 uno
+c4fa 10 pasos: 80 puntos
+c4ff la letra (
+c50b dos
+c50e 12 pasos
+c513 la )
+c51f tres
+c522 14 pasos
+c527 la *
+c533 cuatro
+c536 16 pasos
+c53b la +
+c545 la MAGNUM: cuatro
+c54a 24 pasos: 192 puntos
+c54f el mismo dibujo que la cuarta
+B 0xc556 ===== LOS PUNTOS =====
+L 0xc556 puntos A, el estado de quien ha caido
+c556 un andante
+c560 un volador
+c565 el jefe
+c56a de una bala o un estallido no se dan puntos
+L 0xc56b puntos_andante
+c56b un 1 en las decenas; en pantalla, 1000
+c57d su sonido
+L 0xc580 puntos_volador
+c580 un 5 en las unidades; en pantalla, 500
+c58f los suma
+c592 su sonido
+L 0xc595 puntos_jefe
+c595 cual de los tres
+c59d los del jefe del sector 3
+c5a0 el jefe del sector 3
+c5a2 apunta que ha caido
+c5a5 con su sonido
+c5ad los puntos del jefe del sector 2
+c5b0 el del sector 2
+c5bd los del jefe del sector 4
+c5c0 el del sector 4
+c5c5 ya no sale nada mas en esta sala
+c5ca vuelve
+L 0xc5cb puntos_jefe_2
+c5cb 100: en pantalla, 10000
+L 0xc5e0 puntos_jefe_3
+c5e0 150: en pantalla, 15000
+L 0xc5f7 puntos_jefe_4
+c5f7 200: en pantalla, 20000
+L 0xc60c suma_puntos Cifra a cifra, con lo que se lleva
+c60c las unidades
+c613 pasa de nueve?
+c61d me llevo una
+c62b las decenas
+c63f me llevo una
+c640 me llevo una
+c64a las centenas
+c65f me llevo una
+c669 los millares
+c677 da la vuelta: todo a cero
+B 0xc68c ===== EL RECORD =====
+L 0xc68c rueda_cifra Pasa una cifra de los puntos al record, girando las dos: la cifra mas 20 pasos
+c68d la cifra mas veinte pasos
+c690 las dos cifras
+c6a5 las cifras que hagan falta
+L 0xc6a8 rueda_paso
+c6ab una menos
+c6af de 0 a 9
+c6b7 su dibujo
+c6bd una mas
+c6be de 9 a 0
+c6c3 pasa de nueve: cero
+c6cd las pinta
+L 0xc6d1 pinta_las_dos
+c6d4 la de los puntos
+L 0xc6df pinta_puntos Las cuatro cifras que cambian; los dos ceros de detras son del marco
+c6df los millares
+c6e7 columna 6
+c6ed las centenas
+c6fb las decenas
+c709 las unidades
+L 0xc718 pinta_cifra
+c71f el byte alto
+c723 ocho lineas
+L 0xc72c bonos BONOS: un punto por cada uno de energia que quede
+c735 una interrupcion por punto
+c736 uno en las unidades; en pantalla, 100
+c742 nada en las demas
+c745 los suma
+c748 las pinta
+c74b lo que queda de energia
+c74e con C y E listos para un sonido que no los mira
+c752 suena
+c758 un punto menos
+c75a se acabo la cuenta
+c75d y baja la barra
+c760 en la barra
+c763 el siguiente
+c769 la vuelve a llenar
+D 0xc76d 0xc776 txt_bonos BONOS
+F 0xc76d 3,16
+L 0xc776 mira_record Compara cifra a cifra
+c776 los millares
+c77e menos: no hay record
+c77f mas: si
+c782 las centenas
+c792 las decenas
+c79e las unidades
+c7a6 iguales
+L 0xc7a7 pon_record
+c7a7 el record, a cero
+c7be donde se pintan los puntos
+c7c4 y donde el record
+c7ca las unidades
+c7d0 las rueda
+c7e9 las decenas
+c7ef las rueda
+c808 las centenas
+c80e las rueda
+c827 los millares
+c82d las rueda
+L 0xc831 suena_cifra El sonido del primer disparo; no hace caso de C y E
+L 0xc838 espera_uno_2
+c838 dos veces 0,51 segundos
+c83c 65.535 vueltas
+B 0xc84a ===== LA MAGNUM =====
+L 0xc84a premio_magnum Al salir del sector 3
+c84d cierra el cuadro
+c850 el letrero y la cuenta
+c856 las tres piezas
+c859 YA TIENES EN TU PODER
+c85f LA PODEROSA
+c865 MSX MAGNUM
+c86e un segundo
+c871 y otro
+c874 A POR ELLOS
+c880 una tecla
+c884 vale cualquiera
+c887 una vida mas
+c88a la primera sala del sector 4
+c895 el arma 5
+c898 los adornos
+c89b los disparos
+D 0xc89f 0xc8b9 txt_magnum_1 YA TIENES  EN TU PODER
+F 0xc89f 3,32
+D 0xc8b9 0xc8c9 txt_magnum_2 LA  PODEROSA
+F 0xc8b9 3,32
+D 0xc8c9 0xc8d7 txt_magnum_3 MSX MAGNUM
+F 0xc8c9 3,32
+D 0xc8d7 0xc8ed txt_magnum_4 A  POR ELLOS
+F 0xc8d7 3,32
+L 0xc8ed ensenia_piezas Las tres piezas, una detras de otra, en el centro del cuadro
+c8ed borra los bufers
+c8f0 la del sector 1
+c8f3 la pone
+c8f8 el cuadro, a la pantalla
+c8fb y los colores
+c8fe suena
+c904 la del sector 2
+c907 la pone
+c90c el cuadro, a la pantalla
+c90f y los colores
+c918 la del sector 3
+c91b la pone
+c920 el cuadro, a la pantalla
+c923 y los colores
+D 0xc92d 0xc93c piezas_del_premio Como los objetos: sala, columna, fila, tipo y dibujo
+F 0xc92d 5
+L 0xc93c espera_uno_3
+c93c dos veces 0,51 segundos
+B 0xc94a ===== EL CARTEL DE LA SALIDA =====
+L 0xc94a cartel_de_salida En las salas por las que se sale de un sector se enciende un dibujo del marco
+c94d la del sector 1
+c952 la del 2
+c957 la del 3
+c95c la del 4
+c961 y la sala 0x5A
+L 0xc969 cartel_encendido
+L 0xc96d cartel_apagado
+L 0xc971 pinta_cartel_encendido
+c971 fila 21, columna 25
+c975 negro sobre rojo
+c97f la fila de debajo
+L 0xc98c pinta_cartel_apagado
+c990 negro sobre negro
+c99a la fila de debajo
+L 0xc9a7 abre_hueco En la sala 0x5A quita la clase de diez casillas de la esquina: se puede pasar a traves del dibujo
+c9a7 sin tipo: se puede pasar
+c9ac cuatro casillas de la fila 2 del cuadro y luego tres filas mas
+B 0xc9c5 Las tres que siguen no las llama nadie: un sonido por golpe en el canal B. El juego lo hace en 0xBDB0, en el canal C.
+L 0xc9c5 suena_golpe_viejo
+L 0xc9da suena_andante
+c9dd en el canal B: sin tono, solo el ruido (0x933B)
+L 0xc9e1 suena_volador
+c9e4 en el canal B
+L 0xc9e8 suena_aviso
+c9eb en el canal B
+L 0xc9ef suena_jefe
+c9f2 en el canal B
+c9f8 y en el C
+L 0xc9fc suena_cola
+L 0xca03 suena_golpe_jefe_viejo
+L 0xca0a quita_doce Un roce con un enemigo: 12 de energia, 11 en la cuenta
+ca12 si no llega, muere
+ca17 once puntos menos
+L 0xca1b quita_treinta Una bala: 32 de energia, 31 en la cuenta
+ca23 si no llega, muere
+ca28 treinta y uno menos
+L 0xca2c se_queda_sin_energia
+ca30 la barra, a uno
+ca33 1: ha muerto
+ca35 ha muerto
+L 0xca39 quita_energia_2 Igual que 0xBD9C: quita B - 1
+ca41 un punto menos
+ca44 a salvo la cuenta
+ca45 la barra
+B 0xca4d ===== LOS CREDITOS =====
+L 0xca4d creditos Una sola vez, antes del menu
+ca50 el rotulo
+ca53 PROGRAMA:
+ca59 JULIO SANTOS
+ca5f GRAFICOS:
+ca65 RAUL LOPEZ
+ca6b el copyright
+ca71 una tecla
+ca7b suena
+D 0xca7f 0xca8c txt_programa PROGRAMA:
+F 0xca7f 3,16
+D 0xca8c 0xca9c txt_julio JULIO SANTOS
+F 0xca8c 3,16
+D 0xca9c 0xcaa9 txt_graficos GRAFICOS:
+F 0xca9c 3,16
+D 0xcaa9 0xcab7 txt_raul RAUL LOPEZ
+F 0xcaa9 3,16
+D 0xcab7 0xcacd txt_copyright_2 <C> 1989 ZEUS SOFT
+F 0xcab7 3,32
+L 0xcacd pinta_rotulo DE, el rotulo: 12x3 casillas
+cacd fila 3, columna 10
+cad0 el dibujo
+cad3 sus colores, detras
+cad6 la tabla de colores
+L 0xcada rotulo_dibujo_vram
+cada tres filas
+cadf doce casillas
+cae4 una casilla
+caf3 ocho lineas de doce bytes
+L 0xcb00 rotulo_casilla El dibujo va por lineas: de una a otra, doce bytes
+cb0b un byte del dibujo
+cb13 la linea siguiente: doce bytes
+L 0xcb19 rotulo_colores_vram
+cb19 tres filas
+cb1e doce casillas
+cb23 una casilla
+cb2b la casilla de al lado
+cb38 la fila de debajo
+L 0xcb3f rotulo_color Ocho lineas del mismo color
+cb4a su color
+D 0xcb52 0xd2f0 vacio_cb52 Ceros
+D 0xd2f0 0xd410 rotulo_dibujo El rotulo BESTIAL WARRIOR del menu: 96x24 puntos, doce bytes por linea
+F 0xd2f0 12
+D 0xd410 0xd434 rotulo_colores Sus colores, 12x3 casillas
+F 0xd410 12
+B 0xd434 ===== LO QUE SOBRA =====
+B 0xd434 Hasta el final no hay nada que use el juego: es la memoria del ordenador donde se hizo, un Amstrad CPC. Hay pedazos del directorio de un
+B 0xd434 disco (RSMSX.OBJ, MAPA11.BAK, PANTPAGI.BAK, PANTPAGI.ENS), lineas de la fuente del programa que mandaba el juego al MSX por el puerto
+B 0xd434 serie y ese programa mismo, que llama a rutinas del Amstrad.
+D 0xd434 0xd558 vacio_d434 Ceros
+D 0xd558 0xd5d8 simbolos Dieciseis dibujos de 8x8: flechas, munecos y senales. No los lee nadie
+F 0xd558 8
+D 0xd5d8 0xd6d8 restos_1 Variables sueltas, dos veces la ficha de RSMSX.OBJ y los nombres de dos ordenes del puerto serie: SFORM y SSEND
+F 0xd5d8 16
+D 0xd6d8 0xd705 restos_2 9600 y 9600 (0x2580) y mas variables del programa del puerto serie
+F 0xd6d8 16
+D 0xd705 0xd74d restos_fuente_1 Lineas 1340 a 1390 de otra fuente: DATO,ESTADO,TIEMPO, *D+, *L+ y DEFS 0
+F 0xd705 16
+D 0xd74d 0xd81a restos_3 Direcciones y numeros sin dueño
+F 0xd74d 16
+D 0xd81a 0xd912 directorio Fichas de 32 bytes de un directorio de CP/M: MAPA11.BAK, PANTPAGI.BAK (dos veces), PANTPAGI.ENS y RSMSX.OBJ
+F 0xd81a 32
+D 0xd912 0xda55 programa_del_cpc El programa que mandaba el juego: codigo para 0x4E40 o por ahi. Busca SFORM y SSEND con 0xBCD4, los llama con 0x001B y escribe con 0xBB5A, que son del Amstrad CPC. ERROR EN DATOS!!, PERIFERICO NO CONECTADO!! y * BREAK *
+F 0xd912 16
+D 0xda55 0xdac0 restos_fuente_2 Otra vez las lineas 1340 a 1390, la ultima a medias, y puntos sueltos de un dibujo
+F 0xda55 16

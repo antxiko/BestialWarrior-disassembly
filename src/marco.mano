@@ -1,0 +1,4 @@
+D 0xb3b0 0xcbb0 marco_dibujo El marco de la partida: 6.144 bytes en el orden de la VRAM. El juego pinta dentro el cuadro, las cifras y las barras
+F 0xb3b0 8
+D 0xcbb0 0xceb0 marco_colores Un color por casilla
+F 0xcbb0 32

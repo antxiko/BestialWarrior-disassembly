@@ -1,0 +1,115 @@
+D 0xb3b0 0xcbb0 dibujo La pantalla de carga: 6.144 bytes, 24 filas de 32 casillas de 8 lineas, en el orden de la VRAM
+F 0xb3b0 8
+D 0xcbb0 0xceb0 colores Un color por casilla: tinta y fondo
+F 0xcbb0 32
+D 0xceb0 0xd2f0 vacio Ceros
+D 0xd2f0 0xd410 rotulo_dibujo El rotulo del juego, 96x24 puntos: el mismo que trae el quinto fichero en la misma direccion
+F 0xd2f0 12
+D 0xd410 0xd434 rotulo_colores Sus colores, 12x3 casillas
+F 0xd410 12
+D 0xd434 0xd6d8 sobras Lo que habia en la memoria al grabar: igual, byte a byte, que en el quinto fichero (alli se explica)
+F 0xd434 16
+B 0xd6d8 ===== LOS DATOS, DEBAJO DEL BASIC =====
+B 0xd6d8 Se llama dos veces (lineas 60 y 80 del cargador). La primera lleva 0x8E20-0xCE1F a 0x4000-0x7FFF; la segunda, a 0x0000-0x3FFF, con el
+B 0xd6d8 principio de la BIOS (0x178E bytes) copiado delante, para que el juego la siga teniendo cuando la pagina 0 sea RAM.
+L 0xd6d8 baja_datos
+d6d9 la primera vez, 0x40; la segunda, 0
+d6dd la primera vez no hay que copiar la BIOS
+d6e0 la BIOS, que aun esta a la vista
+d6e3 delante de los datos: el segundo fichero carga en 0xA620, 0x1800 mas arriba
+d6e6 le caben 6.030 bytes
+d6eb la pagina 0
+d6ed en que ranura esta
+d6f0 para devolverla luego
+d6f3 la pagina 1
+d6f8 para devolverla luego
+d6fc pagina 0: direccion 0x0000
+d6ff busca su RAM
+d702 la ranura que ha encontrado
+d708 0x40: la pagina 1
+d70a 0x4000
+d70d busca su RAM: queda en 0xF934
+d710 copia
+d716 direccion 0x0000
+d719 vuelve a poner la BIOS
+d722 y el BASIC
+L 0xd727 copia_16k
+d727 donde carga el BASIC los ficheros
+d72a 16 KB
+d72d a que pagina toca
+d730 0x4000 o 0x0000
+d731 C vale 0
+d735 la siguiente llamada, a la pagina 0
+D 0xd739 0xd73a pagina_destino 0x40: la pagina 1; 0: la pagina 0
+L 0xd73a ranura_de Que ranura hay en la pagina B, con el formato de la BIOS (F000SSPP)
+d73a los selectores de ranura
+d73f cuando B llega a 0, los bits de esa pagina estan abajo
+d747 la ranura primaria
+d74c EXPTBL
+d751 esta ampliada?
+d752 el bit 7
+d758 de EXPTBL a SLTTBL: el selector de las secundarias
+d765 la secundaria, a los bits 2 y 3
+L 0xd76a busca_ram RAM en la pagina de 0xD7E3, probando de la ranura 3 a la 0
+d76a empieza por la 3
+d775 EXPTBL
+d778 ampliada?
+d77e la pagina
+d78a la ranura que se prueba
+d78d la pone
+d78e es RAM?
+d791 si
+d793 la siguiente
+L 0xd79a busca_ram_ampliada
+d79a la secundaria 0
+d7a0 bit 7: ranura ampliada
+d7aa la pagina
+d7b4 la pone
+d7b7 es RAM?
+d7ba si
+d7c1 hasta la 3
+L 0xd7c7 es_ram Z si lo que se escribe ahi se queda
+d7c7 la pagina
+d7cd copia 16 bytes de este mismo programa
+d7db los compara
+d7dd distinto: no es RAM
+D 0xd7e3 0xd7e4 pagina_buscada El byte alto de la pagina donde se busca RAM: 0 o 0x40
+D 0xd7e4 0xd7e5 primaria La ranura primaria que se prueba
+D 0xd7e5 0xd7e6 secundaria La secundaria
+L 0xd7e6 pon_ranura Como ENASLT, pero con codigo propio: la pagina 0 es la de la BIOS. A, la ranura; HL, la pagina
+d7e6 separa la ranura en mascaras
+d7e9 bit 7: es ampliada
+d7ef los bits de esa pagina
+L 0xd7f3 pon_ampliada
+d7f4 pone la secundaria
+d7fd SLTTBL
+d801 apunta el selector nuevo donde lo guarda la BIOS
+d804 luego, la primaria
+L 0xd807 mascaras De la pagina y la ranura: E, los dos bits de la pagina; C, los demas; B, la primaria repetida en sus dos bits
+d809 la pagina, 0 a 3
+d81e la primaria
+d824 suma 0x55 por ranura: la repite en las cuatro paginas
+L 0xd82c pon_secundaria El selector de las secundarias esta en 0xFFFF de cada ranura: hay que tener esa ranura en la pagina 3 para escribirlo
+d82c M si es ampliada
+d834 lo que habia
+d83a esa ranura, en la pagina 3
+d83f la secundaria
+d84e el selector se lee al reves
+d855 escribe el nuevo
+d859 deja la pagina 3 como estaba
+B 0xd860 ===== DE LA MEMORIA A LA PANTALLA =====
+B 0xd860 Sirve para la pantalla de carga y para el marco del juego, que cargan los dos en 0xB3B0.
+L 0xd860 pinta_pantalla
+d860 borde negro
+d862 registro 7 del VDP
+d864 WRTVDP
+d867 la tabla de nombres
+d86a tres tercios
+d872 0 a 255 en cada uno
+d882 los dibujos
+d890 6.144 bytes
+d893 a la VRAM: 55 ciclos por byte
+d89a los colores
+d8a8 768 casillas
+d8ab el mismo color para las ocho lineas
+d8c3 la siguiente

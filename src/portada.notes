@@ -1,0 +1,155 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+D 0xb3b0 0xcbb0 dibujo La pantalla de carga: 6.144 bytes, 24 filas de 32 casillas de 8 lineas, en el orden de la VRAM
+F 0xb3b0 8
+D 0xcbb0 0xceb0 colores Un color por casilla: tinta y fondo
+F 0xcbb0 32
+D 0xceb0 0xd2f0 vacio Ceros
+D 0xd2f0 0xd410 rotulo_dibujo El rotulo del juego, 96x24 puntos: el mismo que trae el quinto fichero en la misma direccion
+F 0xd2f0 12
+D 0xd410 0xd434 rotulo_colores Sus colores, 12x3 casillas
+F 0xd410 12
+D 0xd434 0xd6d8 sobras Lo que habia en la memoria al grabar: igual, byte a byte, que en el quinto fichero (alli se explica)
+F 0xd434 16
+B 0xd6d8 ===== LOS DATOS, DEBAJO DEL BASIC =====
+B 0xd6d8 Se llama dos veces (lineas 60 y 80 del cargador). La primera lleva 0x8E20-0xCE1F a 0x4000-0x7FFF; la segunda, a 0x0000-0x3FFF, con el
+B 0xd6d8 principio de la BIOS (0x178E bytes) copiado delante, para que el juego la siga teniendo cuando la pagina 0 sea RAM.
+L 0xd6d8 baja_datos
+L 0xd727 copia_16k
+D 0xd739 0xd73a pagina_destino 0x40: la pagina 1; 0: la pagina 0
+L 0xd73a ranura_de Que ranura hay en la pagina B, con el formato de la BIOS (F000SSPP)
+L 0xd76a busca_ram RAM en la pagina de 0xD7E3, probando de la ranura 3 a la 0
+L 0xd79a busca_ram_ampliada
+L 0xd7c7 es_ram Z si lo que se escribe ahi se queda
+D 0xd7e3 0xd7e4 pagina_buscada El byte alto de la pagina donde se busca RAM: 0 o 0x40
+D 0xd7e4 0xd7e5 primaria La ranura primaria que se prueba
+D 0xd7e5 0xd7e6 secundaria La secundaria
+L 0xd7e6 pon_ranura Como ENASLT, pero con codigo propio: la pagina 0 es la de la BIOS. A, la ranura; HL, la pagina
+L 0xd7f3 pon_ampliada
+L 0xd807 mascaras De la pagina y la ranura: E, los dos bits de la pagina; C, los demas; B, la primaria repetida en sus dos bits
+L 0xd82c pon_secundaria El selector de las secundarias esta en 0xFFFF de cada ranura: hay que tener esa ranura en la pagina 3 para escribirlo
+B 0xd860 ===== DE LA MEMORIA A LA PANTALLA =====
+B 0xd860 Sirve para la pantalla de carga y para el marco del juego, que cargan los dos en 0xB3B0.
+L 0xd860 pinta_pantalla
+C 0xd6d9 la primera vez, 0x40; la segunda, 0
+C 0xd6dd la primera vez no hay que copiar la BIOS
+C 0xd6e0 la BIOS, que aun esta a la vista
+C 0xd6e3 delante de los datos: el segundo fichero carga en 0xA620, 0x1800 mas arriba
+C 0xd6e6 le caben 6.030 bytes
+C 0xd6eb la pagina 0
+C 0xd6ed en que ranura esta
+C 0xd6f0 para devolverla luego
+C 0xd6f3 la pagina 1
+C 0xd6f8 para devolverla luego
+C 0xd6fc pagina 0: direccion 0x0000
+C 0xd6ff busca su RAM
+C 0xd702 la ranura que ha encontrado
+C 0xd708 0x40: la pagina 1
+C 0xd70a 0x4000
+C 0xd70d busca su RAM: queda en 0xF934
+C 0xd710 copia
+C 0xd716 direccion 0x0000
+C 0xd719 vuelve a poner la BIOS
+C 0xd722 y el BASIC
+C 0xd727 donde carga el BASIC los ficheros
+C 0xd72a 16 KB
+C 0xd72d a que pagina toca
+C 0xd730 0x4000 o 0x0000
+C 0xd731 C vale 0
+C 0xd735 la siguiente llamada, a la pagina 0
+C 0xd73a los selectores de ranura
+C 0xd73f cuando B llega a 0, los bits de esa pagina estan abajo
+C 0xd747 la ranura primaria
+C 0xd74c EXPTBL
+C 0xd751 esta ampliada?
+C 0xd752 el bit 7
+C 0xd758 de EXPTBL a SLTTBL: el selector de las secundarias
+C 0xd765 la secundaria, a los bits 2 y 3
+C 0xd76a empieza por la 3
+C 0xd775 EXPTBL
+C 0xd778 ampliada?
+C 0xd77e la pagina
+C 0xd78a la ranura que se prueba
+C 0xd78d la pone
+C 0xd78e es RAM?
+C 0xd791 si
+C 0xd793 la siguiente
+C 0xd79a la secundaria 0
+C 0xd7a0 bit 7: ranura ampliada
+C 0xd7aa la pagina
+C 0xd7b4 la pone
+C 0xd7b7 es RAM?
+C 0xd7ba si
+C 0xd7c1 hasta la 3
+C 0xd7c7 la pagina
+C 0xd7cd copia 16 bytes de este mismo programa
+C 0xd7db los compara
+C 0xd7dd distinto: no es RAM
+C 0xd7e6 separa la ranura en mascaras
+C 0xd7e9 bit 7: es ampliada
+C 0xd7ef los bits de esa pagina
+C 0xd7f4 pone la secundaria
+C 0xd7fd SLTTBL
+C 0xd801 apunta el selector nuevo donde lo guarda la BIOS
+C 0xd804 luego, la primaria
+C 0xd809 la pagina, 0 a 3
+C 0xd81e la primaria
+C 0xd824 suma 0x55 por ranura: la repite en las cuatro paginas
+C 0xd82c M si es ampliada
+C 0xd834 lo que habia
+C 0xd83a esa ranura, en la pagina 3
+C 0xd83f la secundaria
+C 0xd84e el selector se lee al reves
+C 0xd855 escribe el nuevo
+C 0xd859 deja la pagina 3 como estaba
+C 0xd860 borde negro
+C 0xd862 registro 7 del VDP
+C 0xd864 WRTVDP
+C 0xd867 la tabla de nombres
+C 0xd86a tres tercios
+C 0xd872 0 a 255 en cada uno
+C 0xd882 los dibujos
+C 0xd890 6.144 bytes
+C 0xd893 a la VRAM: 55 ciclos por byte
+C 0xd89a los colores
+C 0xd8a8 768 casillas
+C 0xd8ab el mismo color para las ocho lineas
+C 0xd8c3 la siguiente
+C 0xd705 guarda la ranura de la RAM de la pagina 0
+C 0xd713 variable del sistema que usa de paso
+C 0xd784 guarda la ranura de RAM encontrada
+C 0xd796 guarda la ranura de RAM encontrada
+C 0xd7b1 guarda la ranura de RAM encontrada
+C 0xd86d el byte bajo de la direccion de la VRAM
+C 0xd870 bit 6: para escribir
+C 0xd875 a la VRAM
+C 0xd883 el byte bajo de la direccion de la VRAM
+C 0xd886 bit 6: para escribir
+C 0xd888 el byte alto de la direccion
+C 0xd891 a la VRAM
+C 0xd89e el byte bajo de la direccion de la VRAM
+C 0xd8a1 bit 6: para escribir
+C 0xd8a3 el byte alto de la direccion
+C 0xd8ac a la VRAM
+C 0xd8af a la VRAM
+C 0xd8b2 a la VRAM
+C 0xd8b5 a la VRAM
+C 0xd8b8 a la VRAM
+C 0xd8bb a la VRAM
+C 0xd8be a la VRAM
+C 0xd8c1 a la VRAM
+L 0xd6eb baja_datos_1
+L 0xd73e ranura_de_1
+L 0xd747 ranura_de_2
+L 0xd75b ranura_de_3
+L 0xd764 ranura_de_4
+L 0xd76c busca_ram_1
+L 0xd78e busca_ram_2
+L 0xd79b busca_ram_ampliada_1
+L 0xd7db es_ram_1
+L 0xd811 mascaras_1
+L 0xd822 mascaras_2
+L 0xd844 pon_secundaria_1
+L 0xd874 pinta_pantalla_1
+L 0xd875 pinta_pantalla_2
+L 0xd890 pinta_pantalla_3
+L 0xd8ab pinta_pantalla_4

@@ -1,0 +1,486 @@
+# Generado por tools/notas_datos.py
+D 0x4000 0x41d8 letras Las letras, de la 32 (espacio) a la 90 (Z), 8 bytes cada una. El espacio trae basura; al buscar RAM se pisan ese y la ! (0x892E), y 0x89C7 borra solo el espacio. De la ( a la + son los cuatro disparos; de la ! a la ', trozos de otro dibujo
+F 0x4000 8
+D 0x41d8 0x4300 sin_letras Donde irian las letras 91 a 127 hay codigo Z80 de otro programa (mira bits de (IY+1)); ningun letrero las usa
+F 0x41d8 8
+D 0x4300 0x4325 sala_32 Sala 0x32: 11 piezas
+F 0x4300 3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4321 0x4325 sala_vacia La que llevan las 120 salas que no existen: sin piezas
+F 0x4321 1,3
+D 0x4325 0x4344 sala_4b Sala 0x4B: 9 piezas
+F 0x4325 3,3,3,3,3,3,3,3,3,1,3
+D 0x4344 0x4381 sala_64 Sala 0x64: 19 piezas
+F 0x4344 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4381 0x4394 sala_33 Sala 0x33: 5 piezas
+F 0x4381 3,3,3,3,3,1,3
+D 0x4394 0x43a4 sala_34 Sala 0x34, 0x36, 0x38: 4 piezas
+F 0x4394 3,3,3,3,1,3
+D 0x43a4 0x43b4 sala_35 Sala 0x35, 0x37: 4 piezas
+F 0x43a4 3,3,3,3,1,3
+D 0x43b4 0x43dc sala_4c Sala 0x4C: 12 piezas
+F 0x43b4 3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x43dc 0x43fe sala_65 Sala 0x65: 10 piezas
+F 0x43dc 3,3,3,3,3,3,3,3,3,3,1,3
+D 0x43fe 0x4417 sala_7e Sala 0x7E: 7 piezas
+F 0x43fe 3,3,3,3,3,3,3,1,3
+D 0x4417 0x4442 sala_97 Sala 0x97: 13 piezas
+F 0x4417 3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4442 0x4458 sala_4d Sala 0x4D: 6 piezas
+F 0x4442 3,3,3,3,3,3,1,3
+D 0x4458 0x446b sala_4e Sala 0x4E: 5 piezas
+F 0x4458 3,3,3,3,3,1,3
+D 0x446b 0x4484 sala_4f Sala 0x4F: 7 piezas
+F 0x446b 3,3,3,3,3,3,3,1,3
+D 0x4484 0x4497 sala_68 Sala 0x68: 5 piezas
+F 0x4484 3,3,3,3,3,1,3
+D 0x4497 0x44b6 sala_50 Sala 0x50: 9 piezas
+F 0x4497 3,3,3,3,3,3,3,3,3,1,3
+D 0x44b6 0x44cc sala_69 Sala 0x69: 6 piezas
+F 0x44b6 3,3,3,3,3,3,1,3
+D 0x44cc 0x44e8 sala_67 Sala 0x67: 8 piezas
+F 0x44cc 3,3,3,3,3,3,3,3,1,3
+D 0x44e8 0x4507 sala_66 Sala 0x66: 9 piezas
+F 0x44e8 3,3,3,3,3,3,3,3,3,1,3
+D 0x4507 0x4532 sala_7f Sala 0x7F: 13 piezas
+F 0x4507 3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4532 0x455d sala_98 Sala 0x98: 13 piezas
+F 0x4532 3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x455d 0x4591 sala_b1 Sala 0xB1: 16 piezas
+F 0x455d 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4591 0x45aa sala_b2 Sala 0xB2: 7 piezas
+F 0x4591 3,3,3,3,3,3,3,1,3
+D 0x45aa 0x45ad sobra_45aa Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x45ad 0x45c3 sala_b3 Sala 0xB3: 6 piezas
+F 0x45ad 3,3,3,3,3,3,1,3
+D 0x45c3 0x45dc sala_39 Sala 0x39: 7 piezas
+F 0x45c3 3,3,3,3,3,3,3,1,3
+D 0x45dc 0x45f5 sala_52 Sala 0x52: 7 piezas
+F 0x45dc 3,3,3,3,3,3,3,1,3
+D 0x45f5 0x4608 sala_6b Sala 0x6B: 5 piezas
+F 0x45f5 3,3,3,3,3,1,3
+D 0x4608 0x461b sala_84 Sala 0x84: 5 piezas
+F 0x4608 3,3,3,3,3,1,3
+D 0x461b 0x462e sala_9d Sala 0x9D: 5 piezas
+F 0x461b 3,3,3,3,3,1,3
+D 0x462e 0x4644 sala_b6 Sala 0xB6: 6 piezas
+F 0x462e 3,3,3,3,3,3,1,3
+D 0x4644 0x4657 sala_cf Sala 0xCF: 5 piezas
+F 0x4644 3,3,3,3,3,1,3
+D 0x4657 0x466a sala_e8 Sala 0xE8: 5 piezas
+F 0x4657 3,3,3,3,3,1,3
+D 0x466a 0x4680 sala_3f Sala 0x3F: 6 piezas
+F 0x466a 3,3,3,3,3,3,1,3
+D 0x4680 0x468f sobra_4680 Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x468f 0x46ab sala_40 Sala 0x40: 8 piezas
+F 0x468f 3,3,3,3,3,3,3,3,1,3
+D 0x46ab 0x46b1 sobra_46ab Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x46b1 0x46cd sala_41 Sala 0x41: 8 piezas
+F 0x46b1 3,3,3,3,3,3,3,3,1,3
+D 0x46cd 0x46d6 sobra_46cd Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x46d6 0x46ef sala_42 Sala 0x42: 7 piezas
+F 0x46d6 3,3,3,3,3,3,3,1,3
+D 0x46ef 0x46f2 sobra_46ef Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x46f2 0x4714 sala_43 Sala 0x43: 10 piezas
+F 0x46f2 3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4714 0x4720 sobra_4714 Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x4720 0x473c sala_5c Sala 0x5C: 8 piezas
+F 0x4720 3,3,3,3,3,3,3,3,1,3
+D 0x473c 0x4758 sala_75 Sala 0x75: 8 piezas
+F 0x473c 3,3,3,3,3,3,3,3,1,3
+D 0x4758 0x4783 sala_8e Sala 0x8E: 13 piezas
+F 0x4758 3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4783 0x4796 sala_8f Sala 0x8F: 5 piezas
+F 0x4783 3,3,3,3,3,1,3
+D 0x4796 0x47b8 sala_90 Sala 0x90: 10 piezas
+F 0x4796 3,3,3,3,3,3,3,3,3,3,1,3
+D 0x47b8 0x47be sobra_47b8 Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x47be 0x47d1 sala_44 Sala 0x44: 5 piezas
+F 0x47be 3,3,3,3,3,1,3
+D 0x47d1 0x47e4 sala_45 Sala 0x45: 5 piezas
+F 0x47d1 3,3,3,3,3,1,3
+D 0x47e4 0x47fa sala_46 Sala 0x46: 6 piezas
+F 0x47e4 3,3,3,3,3,3,1,3
+D 0x47fa 0x4849 sala_5f Sala 0x5F, 0x61: 25 piezas
+F 0x47fa 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4849 0x4852 sobra_4849 Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x4852 0x4874 sala_47 Sala 0x47: 10 piezas
+F 0x4852 3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4874 0x48b4 sala_60 Sala 0x60: 20 piezas
+F 0x4874 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x48b4 0x48e5 sala_48 Sala 0x48: 15 piezas
+F 0x48b4 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x48e5 0x48e8 sobra_48e5 Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x48e8 0x492e sala_49 Sala 0x49: 22 piezas
+F 0x48e8 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x492e 0x494d sala_e3 Sala 0xE3: 9 piezas
+F 0x492e 3,3,3,3,3,3,3,3,3,1,3
+D 0x494d 0x4969 sala_e4 Sala 0xE4: 8 piezas
+F 0x494d 3,3,3,3,3,3,3,3,1,3
+D 0x4969 0x4988 sala_e5 Sala 0xE5: 9 piezas
+F 0x4969 3,3,3,3,3,3,3,3,3,1,3
+D 0x4988 0x49a1 sala_e6 Sala 0xE6: 7 piezas
+F 0x4988 3,3,3,3,3,3,3,1,3
+D 0x49a1 0x49cc sala_e7 Sala 0xE7: 13 piezas
+F 0x49a1 3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x49cc 0x49cf sobra_49cc Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x49cf 0x49ee sala_e9 Sala 0xE9: 9 piezas
+F 0x49cf 3,3,3,3,3,3,3,3,3,1,3
+D 0x49ee 0x4a10 sala_ea Sala 0xEA: 10 piezas
+F 0x49ee 3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4a10 0x4a32 sala_eb Sala 0xEB: 10 piezas
+F 0x4a10 3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4a32 0x4a4b sala_ec Sala 0xEC: 7 piezas
+F 0x4a32 3,3,3,3,3,3,3,1,3
+D 0x4a4b 0x4a70 sala_ed Sala 0xED: 11 piezas
+F 0x4a4b 3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4a70 0x4a92 sala_ee Sala 0xEE: 10 piezas
+F 0x4a70 3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4a92 0x4abd sala_ef Sala 0xEF: 13 piezas
+F 0x4a92 3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4abd 0x4ae8 sala_f0 Sala 0xF0: 13 piezas
+F 0x4abd 3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4ae8 0x4afe sala_00 Sala 0x00: 6 piezas
+F 0x4ae8 3,3,3,3,3,3,1,3
+D 0x4afe 0x4b14 sala_01 Sala 0x01: 6 piezas
+F 0x4afe 3,3,3,3,3,3,1,3
+D 0x4b14 0x4b1e sala_02 Sala 0x02: 2 piezas
+F 0x4b14 3,3,1,3
+D 0x4b1e 0x4b28 sala_03 Sala 0x03: 2 piezas
+F 0x4b1e 3,3,1,3
+D 0x4b28 0x4b38 sala_1c Sala 0x1C: 4 piezas
+F 0x4b28 3,3,3,3,1,3
+D 0x4b38 0x4b4b sala_1d Sala 0x1D: 5 piezas
+F 0x4b38 3,3,3,3,3,1,3
+D 0x4b4b 0x4b55 sala_1e Sala 0x1E: 2 piezas
+F 0x4b4b 3,3,1,3
+D 0x4b55 0x4b5f sala_1f Sala 0x1F: 2 piezas
+F 0x4b55 3,3,1,3
+D 0x4b5f 0x4b96 sala_07 Sala 0x07: 17 piezas
+F 0x4b5f 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4b96 0x4bc1 sala_20 Sala 0x20: 13 piezas
+F 0x4b96 3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4bc1 0x4be3 sala_08 Sala 0x08: 10 piezas
+F 0x4bc1 3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4be3 0x4c1a sala_21 Sala 0x21: 17 piezas
+F 0x4be3 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4c1a 0x4c3c sala_09 Sala 0x09: 10 piezas
+F 0x4c1a 3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4c3c 0x4c5b sala_22 Sala 0x22: 9 piezas
+F 0x4c3c 3,3,3,3,3,3,3,3,3,1,3
+D 0x4c5b 0x4c71 sala_3b Sala 0x3B: 6 piezas
+F 0x4c5b 3,3,3,3,3,3,1,3
+D 0x4c71 0x4c87 sala_3a Sala 0x3A: 6 piezas
+F 0x4c71 3,3,3,3,3,3,1,3
+D 0x4c87 0x4c91 sala_6c Sala 0x6C: 2 piezas
+F 0x4c87 3,3,1,3
+D 0x4c91 0x4c94 sobra_4c91 Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x4c94 0x4caa sala_6d Sala 0x6D: 6 piezas
+F 0x4c94 3,3,3,3,3,3,1,3
+D 0x4caa 0x4cc3 sala_6e Sala 0x6E: 7 piezas
+F 0x4caa 3,3,3,3,3,3,3,1,3
+D 0x4cc3 0x4cd9 sala_6f Sala 0x6F: 6 piezas
+F 0x4cc3 3,3,3,3,3,3,1,3
+D 0x4cd9 0x4cf2 sala_70 Sala 0x70: 7 piezas
+F 0x4cd9 3,3,3,3,3,3,3,1,3
+D 0x4cf2 0x4d0e sobra_4cf2 Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x4d0e 0x4d2d sala_71 Sala 0x71: 9 piezas
+F 0x4d0e 3,3,3,3,3,3,3,3,3,1,3
+D 0x4d2d 0x4d58 sala_72 Sala 0x72: 13 piezas
+F 0x4d2d 3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4d58 0x4d7d sala_73 Sala 0x73: 11 piezas
+F 0x4d58 3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4d7d 0x4da2 sala_5a Sala 0x5A: 11 piezas
+F 0x4d7d 3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4da2 0x4dc1 sala_5b Sala 0x5B: 9 piezas
+F 0x4da2 3,3,3,3,3,3,3,3,3,1,3
+D 0x4dc1 0x4dfb sala_59 Sala 0x59: 18 piezas
+F 0x4dc1 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4dfb 0x4e11 sala_58 Sala 0x58: 6 piezas
+F 0x4dfb 3,3,3,3,3,3,1,3
+D 0x4e11 0x4e27 sala_3e Sala 0x3E: 6 piezas
+F 0x4e11 3,3,3,3,3,3,1,3
+D 0x4e27 0x4e4c sala_3d Sala 0x3D: 11 piezas
+F 0x4e27 3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4e4c 0x4e55 sobra_4e4c Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x4e55 0x4e80 sala_3c Sala 0x3C: 13 piezas
+F 0x4e55 3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4e80 0x4e99 sala_23 Sala 0x23: 7 piezas
+F 0x4e80 3,3,3,3,3,3,3,1,3
+D 0x4e99 0x4e9c sobra_4e99 Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x4e9c 0x4ec1 sala_0a Sala 0x0A: 11 piezas
+F 0x4e9c 3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4ec1 0x4edd sobra_4ec1 Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x4edd 0x4f0b sala_24 Sala 0x24: 14 piezas
+F 0x4edd 3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4f0b 0x4f30 sala_0b Sala 0x0B: 11 piezas
+F 0x4f0b 3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4f30 0x4f3d sala_0c Sala 0x0C: 3 piezas
+F 0x4f30 3,3,3,1,3
+D 0x4f3d 0x4f71 sala_25 Sala 0x25: 16 piezas
+F 0x4f3d 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4f71 0x4f74 sobra_4f71 Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x4f74 0x4f84 sala_26 Sala 0x26: 4 piezas
+F 0x4f74 3,3,3,3,1,3
+D 0x4f84 0x4f8e sala_27 Sala 0x27: 2 piezas
+F 0x4f84 3,3,1,3
+D 0x4f8e 0x4f98 sala_28 Sala 0x28: 2 piezas
+F 0x4f8e 3,3,1,3
+D 0x4f98 0x4fba sala_29 Sala 0x29: 10 piezas
+F 0x4f98 3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4fba 0x4fdc sala_2a Sala 0x2A: 10 piezas
+F 0x4fba 3,3,3,3,3,3,3,3,3,3,1,3
+D 0x4fdc 0x4fdf sobra_4fdc Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x4fdf 0x4fef sala_2b Sala 0x2B: 4 piezas
+F 0x4fdf 3,3,3,3,1,3
+D 0x4fef 0x5017 sala_2c Sala 0x2C: 12 piezas
+F 0x4fef 3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x5017 0x502d sala_2d Sala 0x2D: 6 piezas
+F 0x5017 3,3,3,3,3,3,1,3
+D 0x502d 0x5040 sala_2e Sala 0x2E: 5 piezas
+F 0x502d 3,3,3,3,3,1,3
+D 0x5040 0x5046 sobra_5040 Ninguna de las 250 direcciones de 0x9C95 lleva aqui: restos de salas corregidas
+D 0x5046 0x5062 sala_2f Sala 0x2F: 8 piezas
+F 0x5046 3,3,3,3,3,3,3,3,1,3
+D 0x5062 0x5081 sala_30 Sala 0x30: 9 piezas
+F 0x5062 3,3,3,3,3,3,3,3,3,1,3
+D 0x5081 0x50a9 sala_17 Sala 0x17: 12 piezas
+F 0x5081 3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x50a9 0x50d7 sala_18 Sala 0x18: 14 piezas
+F 0x50a9 3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x50d7 0x5105 sala_16 Sala 0x16: 14 piezas
+F 0x50d7 3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x5105 0x511e sala_15 Sala 0x15: 7 piezas
+F 0x5105 3,3,3,3,3,3,3,1,3
+D 0x511e 0x5140 sala_14 Sala 0x14: 10 piezas
+F 0x511e 3,3,3,3,3,3,3,3,3,3,1,3
+D 0x5140 0x5171 sala_31 Sala 0x31: 15 piezas
+F 0x5140 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x5171 0x5184 sala_8b Sala 0x8B, 0xA4: 5 piezas
+F 0x5171 3,3,3,3,3,1,3
+D 0x5184 0x51ac sala_bd Sala 0xBD: 12 piezas
+F 0x5184 3,3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x51ac 0x51bc sala_bc Sala 0xBC: 4 piezas
+F 0x51ac 3,3,3,3,1,3
+D 0x51bc 0x51cc sala_be Sala 0xBE: 4 piezas
+F 0x51bc 3,3,3,3,1,3
+D 0x51cc 0x51e2 sala_bf Sala 0xBF: 6 piezas
+F 0x51cc 3,3,3,3,3,3,1,3
+D 0x51e2 0x5201 sala_c0 Sala 0xC0: 9 piezas
+F 0x51e2 3,3,3,3,3,3,3,3,3,1,3
+D 0x5201 0x5226 sala_c1 Sala 0xC1: 11 piezas
+F 0x5201 3,3,3,3,3,3,3,3,3,3,3,1,3
+D 0x5226 0x5248 sala_c2 Sala 0xC2: 10 piezas
+F 0x5226 3,3,3,3,3,3,3,3,3,3,1,3
+D 0x5248 0x52a0 hueco_salas Ceros, y tres bytes sueltos que nadie apunta
+D 0x52a0 0x537a pieza_00 Pieza 0: 8x3 casillas, solida. Tamano y tipo, 24 lineas de dibujo y 3 de colores
+F 0x52a0 2,8
+D 0x537a 0x5454 pieza_01 Pieza 1: 8x3 casillas, solida. Tamano y tipo, 24 lineas de dibujo y 3 de colores
+F 0x537a 2,8
+D 0x5454 0x550a pieza_02 Pieza 2: 4x5 casillas, solida. Tamano y tipo, 40 lineas de dibujo y 5 de colores
+F 0x5454 2,4
+D 0x550a 0x55e4 pieza_03 Pieza 3: 8x3 casillas, solida. Tamano y tipo, 24 lineas de dibujo y 3 de colores
+F 0x550a 2,8
+D 0x55e4 0x560a pieza_04 Pieza 4: 4x1 casillas, de fondo. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x55e4 2,4
+D 0x560a 0x5654 pieza_05 Pieza 5: 4x2 casillas, solida. Tamano y tipo, 16 lineas de dibujo y 2 de colores
+F 0x560a 2,4
+D 0x5654 0x56c2 pieza_06 Pieza 6: 3x4 casillas, de fondo. Tamano y tipo, 32 lineas de dibujo y 4 de colores
+F 0x5654 2,3
+D 0x56c2 0x56df pieza_07 Pieza 7: 3x1 casillas, de fondo. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x56c2 2,3
+D 0x56df 0x574d pieza_08 Pieza 8: 4x3 casillas, solida. Tamano y tipo, 24 lineas de dibujo y 3 de colores
+F 0x56df 2,4
+D 0x574d 0x58c9 pieza_09 Pieza 9: 7x6 casillas, solida. Tamano y tipo, 48 lineas de dibujo y 6 de colores
+F 0x574d 2,7
+D 0x58c9 0x597f pieza_10 Pieza 10: 5x4 casillas, solida. Tamano y tipo, 32 lineas de dibujo y 4 de colores
+F 0x58c9 2,5
+D 0x597f 0x5a23 pieza_11 Pieza 11: 9x2 casillas, solida. Tamano y tipo, 16 lineas de dibujo y 2 de colores
+F 0x597f 2,9
+D 0x5a23 0x5a49 pieza_12 Pieza 12: 4x1 casillas, solida. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x5a23 2,4
+D 0x5a49 0x5a6f pieza_13 Pieza 13: 4x1 casillas, solida. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x5a49 2,4
+D 0x5a6f 0x5a83 pieza_14 Pieza 14: 2x1 casillas, solida. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x5a6f 2,2
+D 0x5a83 0x5adf pieza_15 Pieza 15: 2x5 casillas, solida. Tamano y tipo, 40 lineas de dibujo y 5 de colores
+F 0x5a83 2,2
+D 0x5adf 0x5b3b pieza_16 Pieza 16: 2x5 casillas, solida. Tamano y tipo, 40 lineas de dibujo y 5 de colores
+F 0x5adf 2,2
+D 0x5b3b 0x5bdf pieza_17 Pieza 17: 2x9 casillas, solida. Tamano y tipo, 72 lineas de dibujo y 9 de colores
+F 0x5b3b 2,2
+D 0x5bdf 0x5c83 pieza_18 Pieza 18: 2x9 casillas, solida. Tamano y tipo, 72 lineas de dibujo y 9 de colores
+F 0x5bdf 2,2
+D 0x5c83 0x5cdf pieza_19 Pieza 19: 2x5 casillas, solida. Tamano y tipo, 40 lineas de dibujo y 5 de colores
+F 0x5c83 2,2
+D 0x5cdf 0x5d68 pieza_20 Pieza 20: 3x5 casillas, solida. Tamano y tipo, 40 lineas de dibujo y 5 de colores
+F 0x5cdf 2,3
+D 0x5d68 0x5dd6 pieza_21 Pieza 21: 3x4 casillas, solida. Tamano y tipo, 32 lineas de dibujo y 4 de colores
+F 0x5d68 2,3
+D 0x5dd6 0x5e5f pieza_22 Pieza 22: 3x5 casillas, solida. Tamano y tipo, 40 lineas de dibujo y 5 de colores
+F 0x5dd6 2,3
+D 0x5e5f 0x5f15 pieza_23 Pieza 23: 5x4 casillas, solida. Tamano y tipo, 32 lineas de dibujo y 4 de colores
+F 0x5e5f 2,5
+D 0x5f15 0x5f9e pieza_24 Pieza 24: 3x5 casillas, solida. Tamano y tipo, 40 lineas de dibujo y 5 de colores
+F 0x5f15 2,3
+D 0x5f9e 0x6027 pieza_25 Pieza 25: 3x5 casillas, solida. Tamano y tipo, 40 lineas de dibujo y 5 de colores
+F 0x5f9e 2,3
+D 0x6027 0x6032 pieza_26 Pieza 26: 1x1 casillas, solida. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x6027 2,1
+D 0x6032 0x603d pieza_27 Pieza 27: 1x1 casillas, solida. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x6032 2,1
+D 0x603d 0x606c pieza_28 Pieza 28: 5x1 casillas, de fondo. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x603d 2,5
+D 0x606c 0x60ec pieza_29 Pieza 29: 7x2 casillas, solida. Tamano y tipo, 16 lineas de dibujo y 2 de colores
+F 0x606c 2,7
+D 0x60ec 0x611b pieza_30 Pieza 30: 1x5 casillas, solida. Tamano y tipo, 40 lineas de dibujo y 5 de colores
+F 0x60ec 2,1
+D 0x611b 0x614a pieza_31 Pieza 31: 1x5 casillas, solida. Tamano y tipo, 40 lineas de dibujo y 5 de colores
+F 0x611b 2,1
+D 0x614a 0x61b8 pieza_32 Pieza 32: 2x6 casillas, solida. Tamano y tipo, 48 lineas de dibujo y 6 de colores
+F 0x614a 2,2
+D 0x61b8 0x6226 pieza_33 Pieza 33: 2x6 casillas, solida. Tamano y tipo, 48 lineas de dibujo y 6 de colores
+F 0x61b8 2,2
+D 0x6226 0x6279 pieza_34 Pieza 34: 3x3 casillas, solida. Tamano y tipo, 24 lineas de dibujo y 3 de colores
+F 0x6226 2,3
+D 0x6279 0x62af sobra_6279 Lo que sobra de la pieza anterior: era mas alta y le han recortado la cabecera
+F 0x6279 8
+D 0x62af 0x62ba pieza_35 Pieza 35: 1x1 casillas, solida. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x62af 2,1
+D 0x62ba 0x62c5 pieza_36 Pieza 36: 1x1 casillas, escala. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x62ba 2,1
+D 0x62c5 0x62d0 pieza_37 Pieza 37: 1x1 casillas, escala. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x62c5 2,1
+D 0x62d0 0x62f6 pieza_39 Pieza 39: 4x1 casillas, solida. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x62d0 2,4
+D 0x62f6 0x6364 pieza_40 Pieza 40: 3x4 casillas, solida. Tamano y tipo, 32 lineas de dibujo y 4 de colores
+F 0x62f6 2,3
+D 0x6364 0x639c pieza_41 Pieza 41: 3x2 casillas, solida. Tamano y tipo, 16 lineas de dibujo y 2 de colores
+F 0x6364 2,3
+D 0x639c 0x63c0 sobra_639c Lo que sobra de la pieza anterior: era mas alta y le han recortado la cabecera
+F 0x639c 8
+D 0x63c0 0x640a pieza_42 Pieza 42: 8x1 casillas, de fondo. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x63c0 2,8
+D 0x63d4 0x6442 pieza_43 Pieza 43: 3x4 casillas, de fondo. Tamano y tipo, 32 lineas de dibujo y 4 de colores
+F 0x63d4 2,3
+D 0x6442 0x64cb pieza_44 Pieza 44: 3x5 casillas, de fondo. Tamano y tipo, 40 lineas de dibujo y 5 de colores
+F 0x6442 2,3
+D 0x64cb 0x6515 pieza_45 Pieza 45: 4x2 casillas, solida. Tamano y tipo, 16 lineas de dibujo y 2 de colores
+F 0x64cb 2,4
+D 0x6515 0x6571 pieza_46 Pieza 46: 5x2 casillas, mortal. Tamano y tipo, 16 lineas de dibujo y 2 de colores
+F 0x6515 2,5
+D 0x6571 0x65bb pieza_50 Pieza 50: 4x2 casillas, solida. Tamano y tipo, 16 lineas de dibujo y 2 de colores
+F 0x6571 2,4
+D 0x65bb 0x65c6 pieza_51 Pieza 51: 1x1 casillas, solida. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x65bb 2,1
+D 0x65c6 0x65f5 pieza_52 Pieza 52: 5x1 casillas, de fondo. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x65c6 2,5
+D 0x65f5 0x661b pieza_53 Pieza 53: 4x1 casillas, de fondo. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x65f5 2,4
+D 0x661b 0x6665 pieza_54 Pieza 54: 4x2 casillas, solida. Tamano y tipo, 16 lineas de dibujo y 2 de colores
+F 0x661b 2,4
+D 0x6665 0x66ee pieza_55 Pieza 55: 5x3 casillas, de fondo. Tamano y tipo, 24 lineas de dibujo y 3 de colores
+F 0x6665 2,5
+D 0x66ee 0x6726 pieza_56 Pieza 56: 3x2 casillas, de fondo. Tamano y tipo, 16 lineas de dibujo y 2 de colores
+F 0x66ee 2,3
+D 0x6726 0x674c pieza_57 Pieza 57: 2x2 casillas, suelo por el que se sube. Tamano y tipo, 16 lineas de dibujo y 2 de colores
+F 0x6726 2,2
+D 0x674c 0x6796 pieza_58 Pieza 58: 4x2 casillas, solida. Tamano y tipo, 16 lineas de dibujo y 2 de colores
+F 0x674c 2,4
+D 0x6796 0x67e0 pieza_59 Pieza 59: 4x2 casillas, solida. Tamano y tipo, 16 lineas de dibujo y 2 de colores
+F 0x6796 2,4
+D 0x67e0 0x67eb pieza_60 Pieza 60 y 61: 1x1 casillas, suelo por el que se sube. Tamano y tipo, 8 lineas de dibujo y 1 de colores
+F 0x67e0 2,1
+D 0x67eb 0x68e0 pieza_62 Pieza 62: 9x3 casillas, de fondo. Tamano y tipo, 24 lineas de dibujo y 3 de colores
+F 0x67eb 2,9
+D 0x68e0 0x68e2 pieza_63 Una pieza de 0x0: nada
+D 0x68e2 0x6a0f hueco_piezas Ceros
+B 0x6a0f ===== LA FUENTE DE LOS AUTORES =====
+B 0x6a0f Aqui, en 0x7110-0x752F, en 0x768A-0x7917 y en 0x7F60-0x7FFF hay trozos del texto del programa, tal como lo escribian: dos bytes con
+B 0x6a0f el numero de linea, la linea y un 13. Es memoria que el juego usa de bufer o de variables, y al grabar la cinta llevaba lo de antes.
+B 0x6a0f LETECL (linea 8310) lee el teclado por los puertos 0xF4, 0xF6 y 0xF7 del Amstrad CPC: tools/fuente.py los saca con sus lineas.
+D 0x6a0f 0x7090 fuente_1 Lineas 5930 a 6980, del teclado a los letreros. El juego lo tapa con lo que guarda de debajo de cada figura (0x6A10), los colores de la sala (0x6C80) y los tipos de casilla (0x6E40)
+F 0x6a0f 16
+D 0x7090 0x70a0 filas_sin_usar Cuatro parejas como las de detras, para otro sitio: nadie las lee
+F 0x7090 w2
+D 0x70a0 0x70d8 filas_dibujo Para volcar el cuadro: de donde sale cada fila de casillas (bufer de 0xDE00) y a donde va en la VRAM. 0x9B8C lleva la primera en los registros y saca las demas con pop desde 0x70A4
+F 0x70a0 w2
+D 0x70d8 0x7110 filas_color Lo mismo para los colores: del bufer de 0x6C80 a la VRAM
+F 0x70d8 w2
+D 0x7110 0x7530 fuente_2 Lineas 7130 a 7970: imprimir una letra y el bucle de la partida. Despues son las variables del juego (0x717D-0x751B)
+F 0x7110 16
+D 0x7530 0x754b sonido_disparo_1 El disparo de la primera arma; tambien suena al coger cosas, al morir y al contar los puntos. Dos bytes por paso: volumen y banderas, y el periodo; 0xFF, el final
+F 0x7530 2
+D 0x754b 0x7564 sonido_disparo_2 El disparo de la segunda arma. Dos bytes por paso: volumen y banderas, y el periodo; 0xFF, el final
+F 0x754b 2
+D 0x7564 0x757d sonido_disparo_3 El de la tercera. Dos bytes por paso: volumen y banderas, y el periodo; 0xFF, el final
+F 0x7564 2
+D 0x757d 0x7596 sonido_disparo_4 El de la cuarta y el de la MAGNUM. Dos bytes por paso: volumen y banderas, y el periodo; 0xFF, el final
+F 0x757d 2
+D 0x7596 0x75b7 sonido_bala_enemiga Un enemigo dispara (canal B); tambien al salir el menu (canal A). Dos bytes por paso: volumen y banderas, y el periodo; 0xFF, el final
+F 0x7596 2
+D 0x75b7 0x75cc sonido_aviso En los letreros de entre sectores (canal B). Dos bytes por paso: volumen y banderas, y el periodo; 0xFF, el final
+F 0x75b7 2
+D 0x75cc 0x75dd sonido_tecla Cada tecla que se elige al redefinir. Dos bytes por paso: volumen y banderas, y el periodo; 0xFF, el final
+F 0x75cc 2
+D 0x75dd 0x761a sonido_jefe_grave Cae un jefe: lo que suena por el canal B. Dos bytes por paso: volumen y banderas, y el periodo; 0xFF, el final
+F 0x75dd 2
+D 0x761a 0x7658 sonido_jefe_agudo Cae un jefe: lo que suena por el canal C. Dos bytes por paso: volumen y banderas, y el periodo; 0xFF, el final
+F 0x761a 2
+D 0x7658 0x765b sonido_cola La ultima nota de la tabla anterior y su final: solo lo apunta 0xC9FC, que nadie llama. Dos bytes por paso: volumen y banderas, y el periodo; 0xFF, el final
+F 0x7658 2
+D 0x765b 0x7664 sonido_golpe_al_jefe Un disparo le da al jefe (canal C) o se elige algo en el menu (canal A). Dos bytes por paso: volumen y banderas, y el periodo; 0xFF, el final
+F 0x765b 2
+D 0x7664 0x7677 sonido_cae_volador Cae un volador; tambien con cada pieza de la MAGNUM (canal B). Dos bytes por paso: volumen y banderas, y el periodo; 0xFF, el final
+F 0x7664 2
+D 0x7677 0x768a sonido_cae_andante Cae un andante (canal B) o un disparo le da a uno (canal C). Dos bytes por paso: volumen y banderas, y el periodo; 0xFF, el final
+F 0x7677 2
+D 0x768a 0x7918 fuente_3 Lineas 8270 a 8780: leer una tecla en el Amstrad y poner las variables de salida
+F 0x768a 16
+D 0x7918 0x7978 guerrero_00 El guerrero parado, a la izquierda: 16x24, por linea dos parejas de dibujo y mascara
+F 0x7918 4
+D 0x7978 0x79d8 guerrero_01 El guerrero andando a la izquierda, 1: 16x24, por linea dos parejas de dibujo y mascara
+F 0x7978 4
+D 0x79d8 0x7a38 guerrero_02 El guerrero andando a la izquierda, 2: 16x24, por linea dos parejas de dibujo y mascara
+F 0x79d8 4
+D 0x7a38 0x7a98 guerrero_03 El guerrero andando a la izquierda, 3: 16x24, por linea dos parejas de dibujo y mascara
+F 0x7a38 4
+D 0x7a98 0x7af8 guerrero_04 El guerrero andando a la izquierda, 4: 16x24, por linea dos parejas de dibujo y mascara
+F 0x7a98 4
+D 0x7af8 0x7b58 guerrero_05 El guerrero parado, a la derecha: 16x24, por linea dos parejas de dibujo y mascara
+F 0x7af8 4
+D 0x7b58 0x7bb8 guerrero_06 El guerrero andando a la derecha, 1: 16x24, por linea dos parejas de dibujo y mascara
+F 0x7b58 4
+D 0x7bb8 0x7c18 guerrero_07 El guerrero andando a la derecha, 2: 16x24, por linea dos parejas de dibujo y mascara
+F 0x7bb8 4
+D 0x7c18 0x7c78 guerrero_08 El guerrero andando a la derecha, 3: 16x24, por linea dos parejas de dibujo y mascara
+F 0x7c18 4
+D 0x7c78 0x7cd8 guerrero_09 El guerrero andando a la derecha, 4: 16x24, por linea dos parejas de dibujo y mascara
+F 0x7c78 4
+D 0x7cd8 0x7d38 guerrero_10 El guerrero en la escala, una mano: 16x24, por linea dos parejas de dibujo y mascara
+F 0x7cd8 4
+D 0x7d38 0x7d98 guerrero_11 El guerrero en la escala, la otra: 16x24, por linea dos parejas de dibujo y mascara
+F 0x7d38 4
+D 0x7d98 0x7dbc objeto_01 Objeto: una vida. 16x16 puntos y cuatro colores
+F 0x7d98 2
+D 0x7dbc 0x7de0 objeto_02 Objeto: el arma. 16x16 puntos y cuatro colores
+F 0x7dbc 2
+D 0x7de0 0x7e04 objeto_03 Objeto: proteccion contra los voladores. 16x16 puntos y cuatro colores
+F 0x7de0 2
+D 0x7e04 0x7e28 objeto_04 Objeto: pieza de la MAGNUM, sector 3. 16x16 puntos y cuatro colores
+F 0x7e04 2
+D 0x7e28 0x7e4c objeto_05 Objeto: llave del sector 3. 16x16 puntos y cuatro colores
+F 0x7e28 2
+D 0x7e4c 0x7e70 objeto_06 Objeto: pieza de la MAGNUM, sector 2. 16x16 puntos y cuatro colores
+F 0x7e4c 2
+D 0x7e70 0x7e94 objeto_07 Objeto: llave del sector 2. 16x16 puntos y cuatro colores
+F 0x7e70 2
+D 0x7e94 0x7eb8 objeto_08 Objeto: pieza de la MAGNUM, sector 1. 16x16 puntos y cuatro colores
+F 0x7e94 2
+D 0x7eb8 0x7edc objeto_09 Objeto: llave del sector 1. 16x16 puntos y cuatro colores
+F 0x7eb8 2
+D 0x7edc 0x7f00 objeto_10 Objeto: proteccion contra todo. 16x16 puntos y cuatro colores
+F 0x7edc 2
+D 0x7f00 0x7f60 guerrero_huesos El guerrero al tocar algo mortal: el esqueleto. Como los demas
+F 0x7f00 4
+D 0x7f60 0x8000 fuente_4 Lineas 10070 a 10180, esta ya para el MSX: es la rutina que en el juego quedo en 0x9259
+F 0x7f60 16

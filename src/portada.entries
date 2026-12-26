@@ -1,0 +1,2 @@
+0xD860  # DEFUSR=55392 en las lineas 40 y 100 del cargador: lleva a la VRAM lo que haya en 0xB3B0
+0xD6D8  # DEFUSR=55000 en la linea 60: baja los datos a la RAM de debajo del BASIC

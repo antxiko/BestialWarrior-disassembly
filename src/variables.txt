@@ -1,0 +1,282 @@
+# Las variables: la RAM de 0x717D-0x751B y las que el programa lleva dentro.
+0x717D la X de lo que se mueve
+0x717E la Y de lo que se mueve
+0x717F su ancho en columnas y su alto
+0x7180 su alto
+0x7181 su dibujo
+0x7185 su estado
+0x7186 su contador
+0x7187 su otro contador
+0x7188 si sigue en pantalla
+0x71AC la X y la Y del guerrero
+0x71AD la Y del guerrero
+0x71AE el tamano del guerrero: 2 columnas por 24 lineas
+0x71AF el alto del guerrero
+0x71B0 el dibujo del guerrero
+0x71B2 el bufer de lo que tapa el guerrero
+0x71B4 el estado del guerrero
+0x71B5 el contador del guerrero
+0x71B6 el otro contador del guerrero
+0x71B7 un byte que nadie lee el guerrero
+0x71BD donde se ha pintado del guerrero
+0x71C9 un byte que nadie lee el guerrero
+0x71DB la X y la Y del enemigo 1
+0x71DC la Y del enemigo 1
+0x71DD el tamano del enemigo 1
+0x71DE el alto del enemigo 1
+0x71DF el dibujo del enemigo 1
+0x71E1 el bufer de lo que tapa el enemigo 1
+0x71E3 el estado del enemigo 1
+0x71E4 el contador del enemigo 1
+0x71E5 el otro contador del enemigo 1
+0x71E6 los golpes que le quedan del enemigo 1
+0x71EC donde se ha pintado del enemigo 1
+0x71F8 un byte que nadie lee el enemigo 1
+0x720A la X y la Y del enemigo 2
+0x720B la Y del enemigo 2
+0x720C el tamano del enemigo 2
+0x720D el alto del enemigo 2
+0x720E el dibujo del enemigo 2
+0x7210 el bufer de lo que tapa el enemigo 2
+0x7212 el estado del enemigo 2
+0x7213 el contador del enemigo 2
+0x7214 el otro contador del enemigo 2
+0x7215 los golpes que le quedan del enemigo 2
+0x721B donde se ha pintado del enemigo 2
+0x7227 un byte que nadie lee el enemigo 2
+0x7239 la X y la Y del enemigo 3
+0x723A la Y del enemigo 3
+0x723B el tamano del enemigo 3
+0x723C el alto del enemigo 3
+0x723D el dibujo del enemigo 3
+0x723F el bufer de lo que tapa el enemigo 3
+0x7241 el estado del enemigo 3
+0x7242 el contador del enemigo 3
+0x7243 el otro contador del enemigo 3
+0x7244 los golpes que le quedan del enemigo 3
+0x724A donde se ha pintado del enemigo 3
+0x7256 un byte que nadie lee el enemigo 3
+0x7268 la X y la Y del enemigo 4
+0x7269 la Y del enemigo 4
+0x726A el tamano del enemigo 4
+0x726B el alto del enemigo 4
+0x726C el dibujo del enemigo 4
+0x726E el bufer de lo que tapa el enemigo 4
+0x7270 el estado del enemigo 4
+0x7271 el contador del enemigo 4
+0x7272 el otro contador del enemigo 4
+0x7273 los golpes que le quedan del enemigo 4
+0x7279 donde se ha pintado del enemigo 4
+0x7285 un byte que nadie lee el enemigo 4
+0x7297 la X y la Y del disparo 1
+0x7298 la Y del disparo 1
+0x7299 el tamano del disparo 1
+0x729A el alto del disparo 1
+0x729B el dibujo del disparo 1
+0x729D el bufer de lo que tapa el disparo 1
+0x729F el estado del disparo 1
+0x72A0 el contador del disparo 1
+0x72A1 el otro contador del disparo 1
+0x72A2 los golpes que le quedan del disparo 1
+0x72A8 donde se ha pintado del disparo 1
+0x72B4 un byte que nadie lee el disparo 1
+0x72C6 la X y la Y del disparo 2
+0x72C7 la Y del disparo 2
+0x72C8 el tamano del disparo 2
+0x72C9 el alto del disparo 2
+0x72CA el dibujo del disparo 2
+0x72CC el bufer de lo que tapa el disparo 2
+0x72CE el estado del disparo 2
+0x72CF el contador del disparo 2
+0x72D0 el otro contador del disparo 2
+0x72D1 los golpes que le quedan del disparo 2
+0x72D7 donde se ha pintado del disparo 2
+0x72E3 un byte que nadie lee el disparo 2
+0x72F5 la X y la Y del disparo 3
+0x72F6 la Y del disparo 3
+0x72F7 el tamano del disparo 3
+0x72F8 el alto del disparo 3
+0x72F9 el dibujo del disparo 3
+0x72FB el bufer de lo que tapa el disparo 3
+0x72FD el estado del disparo 3
+0x72FE el contador del disparo 3
+0x72FF el otro contador del disparo 3
+0x7300 los golpes que le quedan del disparo 3
+0x7306 donde se ha pintado del disparo 3
+0x7312 un byte que nadie lee el disparo 3
+0x7324 la X y la Y del disparo 4
+0x7325 la Y del disparo 4
+0x7326 el tamano del disparo 4
+0x7327 el alto del disparo 4
+0x7328 el dibujo del disparo 4
+0x732A el bufer de lo que tapa el disparo 4
+0x732C el estado del disparo 4
+0x732D el contador del disparo 4
+0x732E el otro contador del disparo 4
+0x732F los golpes que le quedan del disparo 4
+0x7335 donde se ha pintado del disparo 4
+0x7341 un byte que nadie lee el disparo 4
+0x7353 la X y la Y de la bala enemiga 1
+0x7354 la Y de la bala enemiga 1
+0x7355 el tamano de la bala enemiga 1
+0x7356 el alto de la bala enemiga 1
+0x7357 el dibujo de la bala enemiga 1
+0x7359 el bufer de lo que tapa la bala enemiga 1
+0x735B el estado de la bala enemiga 1
+0x735C el contador de la bala enemiga 1
+0x735D el otro contador de la bala enemiga 1
+0x735E los golpes que le quedan de la bala enemiga 1
+0x7364 donde se ha pintado de la bala enemiga 1
+0x7370 un byte que nadie lee la bala enemiga 1
+0x7382 la X y la Y de la bala enemiga 2
+0x7383 la Y de la bala enemiga 2
+0x7384 el tamano de la bala enemiga 2
+0x7385 el alto de la bala enemiga 2
+0x7386 el dibujo de la bala enemiga 2
+0x7388 el bufer de lo que tapa la bala enemiga 2
+0x738A el estado de la bala enemiga 2
+0x738B el contador de la bala enemiga 2
+0x738C el otro contador de la bala enemiga 2
+0x738D los golpes que le quedan de la bala enemiga 2
+0x7393 donde se ha pintado de la bala enemiga 2
+0x739F un byte que nadie lee la bala enemiga 2
+0x73B4 la sala
+0x73B6 los objetos ya cogidos: un byte por cada uno de los 39
+0x73B9 el objeto 3: la pieza de la MAGNUM del sector 3
+0x73BE el objeto 8: la llave del sector 3
+0x73C0 el objeto 10: la llave del sector 1
+0x73C6 el objeto 16: la llave del sector 2
+0x73CB el objeto 21: la pieza de la MAGNUM del sector 2
+0x73D5 el objeto 31: la pieza de la MAGNUM del sector 1
+0x73DC la X de la puerta izquierda
+0x73DD la Y de la puerta izquierda; 0, no la hay
+0x73DE la X de la puerta derecha
+0x73DF la Y de la puerta derecha; 0, no la hay
+0x73E0 la X del primer hueco del aire
+0x73E1 la Y del primer hueco del aire
+0x73E2 la X del segundo hueco
+0x73E3 la Y del segundo hueco
+0x73E4 si la sala usa el enemigo 1
+0x73E5 si la sala usa el enemigo 2
+0x73E6 si la sala usa el enemigo 3
+0x73E7 si la sala usa el enemigo 4
+0x73E8 1: esta delante de una escala
+0x73E9 que volador sale en la sala
+0x73EA que andante sale en la sala
+0x73EC que sale: 0, voladores; 1, andantes; 2, de los dos; 3, el jefe; 0xFF, nada
+0x73ED 1: los andantes de la sala saltan
+0x73EE 1: los enemigos de la sala disparan
+0x73EF 0x10: el boton de disparo
+0x73F0 1: lo esta tocando un enemigo
+0x73F1 1: lo esta tocando un volador
+0x73F2 1: derecha; 2: izquierda
+0x73F3 1: el juego esta en pausa
+0x73F4 4: arriba, o en pleno salto
+0x73F5 8: abajo
+0x73F6 1: se ha pulsado ABORTAR
+0x73F7 1: se acabaron las vidas
+0x73F8 1: ha salido del ultimo sector
+0x73F9 en la escala: 1 o 2, segun la mano; 0, no
+0x73FA por donde va el salto
+0x73FB 1: esta cayendo
+0x73FC por donde va la tabla de la caida
+0x73FE el paso de andar
+0x73FF la X a la que quiere ir
+0x7400 la Y a la que quiere ir
+0x7401 una direccion que nadie lee
+0x7403 hacia donde mira: 1, derecha; 2, izquierda
+0x7404 una direccion que nadie lee
+0x7406 una direccion que nadie lee
+0x7408 una direccion que nadie lee
+0x740A el tamano de las balas enemigas
+0x740B el alto de las balas enemigas
+0x740C el tamano de los disparos
+0x740D el alto de los disparos
+0x740E a que altura del enemigo sale su bala
+0x740F hasta donde llega el disparo, en pasos de 8 puntos
+0x7410 cuantos disparos puede haber a la vez
+0x7411 el dibujo del disparo
+0x7413 el dibujo de las balas enemigas de la sala
+0x7415 un byte que nadie lee
+0x7417 las vidas
+0x7418 la energia: 88 puntos, uno por cada punto de la barra
+0x741C 1: este andante no salta
+0x741D la X y la Y del que puede chocar
+0x741E la Y del que puede chocar
+0x741F el tamano del que puede chocar
+0x7420 el alto del que puede chocar
+0x7421 donde se pinta la cifra de los puntos
+0x7423 el dibujo de esa cifra
+0x7425 donde se pinta la cifra del record
+0x7427 un byte que llega a E y nadie usa
+0x7428 un byte que llega a C y nadie usa
+0x7429 1: ha muerto
+0x742A 1: le ha dado una bala
+0x742C los puntos, cifra de los millares
+0x742D los puntos, cifra de las centenas
+0x742E los puntos, cifra de las decenas
+0x742F los puntos, cifra de las unidades
+0x7430 lo que se suma a los millares
+0x7431 lo que se suma a las centenas
+0x7432 lo que se suma a las decenas
+0x7433 lo que se suma a las unidades
+0x7434 el record, cifra de los millares
+0x7435 el record, cifra de las centenas
+0x7436 el record, cifra de las decenas
+0x7437 el record, cifra de las unidades
+0x744A lo que hay bajo los pies
+0x744B lo que hay sobre la cabeza
+0x744C lo que hay a la derecha
+0x744D lo que hay a la izquierda
+0x744E la X y la Y del ultimo sitio seguro
+0x7450 la sala del ultimo sitio seguro
+0x7453 vueltas sin que salga ningun enemigo, despues de morir
+0x7454 1: ha caido el jefe del sector 2
+0x7455 1: ha caido el jefe del sector 3
+0x7456 1: ha caido el jefe del sector 4
+0x7458 las interrupciones desde la ultima vuelta: 0, 1 o 2
+0x745A lo que queda de proteccion contra todos los enemigos y sus balas
+0x745B lo que queda de proteccion contra los voladores
+0x745D el arma: 1 a 4; 5, la MAGNUM
+0x745E el arma de antes
+0x745F lo que ha tocado: el tipo de la casilla
+0x7460 1: ha tocado algo mortal
+0x7463 un byte que nadie escribe: vale 0
+0x746A el alto de lo que se pinta
+0x746B el bufer de lo que tapa
+0x746C el bufer de lo que tapa
+0x74D1 con que se juega: 1, teclado; 2, palanca
+0x74FE las siete teclas, guardadas mientras se juega con la palanca
+0x750C a donde salta JUGAR
+0x750E la tecla de DERECHA: fila mas 0x40 y bit
+0x750F la tecla de DERECHA, su bit
+0x7510 la tecla de IZQUIERDA
+0x7511 la tecla de IZQUIERDA, su bit
+0x7512 la tecla de ARRIBA
+0x7513 la tecla de ARRIBA, su bit
+0x7514 la tecla de DISPARO
+0x7515 la tecla de DISPARO, su bit
+0x7516 la tecla de PAUSA
+0x7517 la tecla de PAUSA, su bit
+0x7518 la tecla de ABORTAR
+0x751A la tecla de ABAJO
+0x751B la tecla de ABAJO, su bit
+0x85D2 la semilla del azar
+0x85D3 la semilla del azar, el byte alto
+0x894A la pagina donde se busca RAM
+0x894B la ranura primaria que se prueba
+0x894C la secundaria que se prueba
+0x908B lo que dice la palanca
+0x9437 por donde va el canal A
+0x9439 por donde va el canal B
+0x943B por donde va el canal C
+0xA1BA el ancho de la pieza, en casillas
+0xA1BB el color que se le da a la pieza
+0xA1BC el alto de la pieza, en casillas
+0xA1BD banderas de la pieza: bit 7, con otro color; bit 6, del reves o en columna
+0xA1BE que clase de casilla es
+0xA1C1 la pila, guardada
+0xA1C3 su sitio en el bufer de colores
+0xF931 variable del sistema que usa de paso
+0xF932 la ranura de la RAM de la pagina 0
+0xF934 la ranura de RAM encontrada

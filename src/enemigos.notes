@@ -1,0 +1,46 @@
+# Generado por tools/anota.py a partir de src/*.mano. No se edita.
+B 0x1800 Cada dibujo va cuatro veces seguidas, corrido 0, 2, 4 y 6 puntos (0xA863 escoge con los bits bajos de la X). La primera no necesita la
+B 0x1800 columna de mas, asi que va sin ella y deja sitio sin usar. Los que andan avanzan de 4 en 4: solo usan la 1 y la 3, y las 2 y 4 son los
+B 0x1800 mismos mirando al otro lado (0xB1E1).
+D 0x1800 0x18c0 chispas16 Estallido de 16x16, primer dibujo
+F 0x1800 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3
+D 0x18c0 0x1980 chispas16_b Segundo dibujo
+F 0x18c0 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3
+D 0x1980 0x1b00 blam El BLAM! que dejan los andantes al caer, primer dibujo
+F 0x1980 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4
+D 0x1b00 0x1c80 blam_b Segundo dibujo
+F 0x1b00 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4
+D 0x1c80 0x1c90 chispa8 Lo que deja un disparo al dar: dos dibujos de 8x8
+F 0x1c80 8
+D 0x1c90 0x1cf0 chispas8 Estallido de 16x8, primer dibujo
+F 0x1c90 2,2,2,2,2,2,2,2,3
+D 0x1cf0 0x1d50 chispas8_b Segundo dibujo
+F 0x1cf0 2,2,2,2,2,2,2,2,3
+D 0x1d50 0x2b00 vacio_1 Ceros: 3.504 bytes
+D 0x2b00 0x2c80 andante_00 Andante 0, 24x24
+F 0x2b00 4
+D 0x2c80 0x2e00 andante_01 Andante 1, 24x24
+F 0x2c80 4
+D 0x2e00 0x2fe0 andante_02 Andantes 2 y 12, 32x24
+F 0x2e00 5
+D 0x2fe0 0x3160 andante_03 Andantes 3 y 11: el que va en moto, 24x24
+F 0x2fe0 4
+D 0x3160 0x3260 andante_10 Andante 10, 24x16
+F 0x3160 4
+D 0x3260 0x3580 jefe El jefe de los tres sectores, 32x40. Tapa los dibujos que habia para el volador 2 (0x3280) y el andante 4 (0x34C0), que siguen en las tablas y no salen en ninguna sala
+F 0x3260 5
+D 0x3580 0x3600 andante_05 Andante 5, 24x8
+F 0x3580 4
+D 0x3600 0x3780 andante_06 Andante 6, 24x24
+F 0x3600 4
+D 0x3780 0x3900 andante_07 Andante 7, 24x24
+F 0x3780 4
+D 0x3900 0x3a80 andante_08 Andante 8, 24x24
+F 0x3900 4
+D 0x3a80 0x3c00 andante_09 Andante 9, 24x24
+F 0x3a80 4
+D 0x3c00 0x3cc0 volador_0 Volador 0, 16x16
+F 0x3c00 3
+D 0x3cc0 0x3d20 volador_1 Volador 1, 16x8
+F 0x3cc0 3
+D 0x3d20 0x4000 vacio_2 Ceros

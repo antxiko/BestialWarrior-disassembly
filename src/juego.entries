@@ -1,0 +1,14 @@
+0x88B8  # DEFUSR1=35000 en la linea 130 del cargador
+0x8EE8  # la partida: 0x8A8D y 0x8CC5 meten la direccion en 0x750C y 0x8BC5 salta ahi con jp (hl)
+0x93CB  # la interrupcion: 0x89E8 la mete en 0x0039, dentro del jp que la BIOS tiene en 0x0038 (la pagina 0 es RAM)
+0x858A  # la entrada en casillas de tipos_xy, sin nadie que la llame: ninguna palabra de la cinta lleva 0x858A
+0x85D4  # baja una linea en la VRAM; nadie la llama (0xAEDD la contiene por casualidad: es call nc,0xB185 y add a,4)
+0x8F7C  # un ret suelto detras del jp de 0x8F78
+0x900C  # otro, detras del jp de 0x9009
+0x90C0  # devuelve un 1: resto de la rutina anterior, sin nadie que la llame
+0x93A6  # escribe en el chip de sonido por los puertos 0xF4 y 0xF6: es la del Amstrad CPC; nadie la llama
+0xBCBD  # un trozo detras de un jp: nadie llega
+0xBD08  # el mismo trozo, repetido: nadie llega
+0xC9C5  # el sonido de cada golpe en el canal B: nadie la llama
+0xC9FC  # solo la usa 0xC9C5
+0xCA03  # solo la usa 0xC9C5
